@@ -5,30 +5,27 @@
 #board{display:grid;grid-template-columns:repeat(7,1fr);background:#9d6542;border:1cqw solid #81482f;outline:1px solid #f0ca81;outline-offset:-.7cqw;padding:1cqw;touch-action:none;border-radius:2.8cqw;margin:0 1.5cqw;overflow:hidden}.cell{position:relative;background:#ffefd0;aspect-ratio:1.08;min-width:0;touch-action:none}.cell:nth-child(even){background:#f3ddb8}.cell.sel{background:#ffe391;box-shadow:inset 0 0 0 3px #d38125}.cell.pair{box-shadow:inset 0 0 0 2px #48a98b}.cell sup{position:absolute;bottom:1%;right:3%;font-size:2.45cqw;background:#fff9e8dc;color:#664126;padding:0 1cqw;border-radius:2cqw;font-weight:800}.cell svg{width:94%;position:absolute;top:0;left:3%;pointer-events:none}.cell.gen{background:linear-gradient(#cce6d2,#88bfa8);border:.35cqw solid #548a76}.gen sup{background:#176252;color:white}.tick{position:absolute;left:0;top:0;background:#24855c;color:white;border-radius:50%;font-size:2.5cqw;width:3.6cqw}.art{display:block;width:100%;filter:drop-shadow(0 2px 1px #66381130)}aside{padding:1.4cqw 3cqw;height:12cqw;font-size:3.15cqw}aside div{flex:1}small{display:block;color:#826341;font-size:.86em}.act,.soft{border-radius:10px;padding:8px 12px;font-weight:bold}.soft{background:#f4e1ba;color:#74502c}footer{background:#204e48;color:#fff2ca;padding:1.6cqw 2cqw;font-size:3.2cqw}footer button{flex:1}footer svg{width:6.4cqw;margin:auto}dialog{border:2px solid #c3985c;border-radius:20px;background:#fff6df;color:#483120;width:min(94vw,440px);max-height:84dvh;padding:18px;line-height:1.65}dialog::backdrop{background:#0e302f99}h2{margin:0;color:#23564a}.row{padding:8px 0;border-bottom:1px solid #dac29799;font-size:14px;gap:6px}.row svg{width:43px}.row div{flex:1}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.grid button{font-size:12px;background:#f6e7c9;border-radius:9px;padding:5px 0}.grid svg{width:78%;margin:auto}#toast{position:fixed;bottom:17%;left:50%;transform:translateX(-50%);pointer-events:none;z-index:5;background:#183e38f2;color:white;padding:10px 16px;border-radius:18px;font-size:14px;width:max-content;max-width:92vw}#toast:empty{display:none}#ghost{pointer-events:none;position:fixed;transform:translate(-50%,-65%);z-index:4}input{max-width:100%}@keyframes pop{50%{transform:scale(1.3)}}.pop svg{animation:pop .28s}
 body{background:radial-gradient(ellipse at center,#d3bedd,#55527c 88%)}main{width:min(100vw,49dvh,555px);background:linear-gradient(130deg,#b0abd3,#f1e4f9 50%,#c1b3dd);box-shadow:0 0 55px #31244470;position:relative}header{background:linear-gradient(#4f4164,#79658c);padding:1.3cqw 3cqw;border-color:#edcc92}header span,#energy,#lv{color:#6e402d!important;padding:.5cqw 2cqw;border:1px solid #c69955;background:linear-gradient(#fff,#fff4d6);border-radius:6cqw;font-weight:bold}#lv{background:#caedd3}#orders{height:49cqw;padding:0 2cqw 1cqw;gap:2cqw;align-items:end;background:linear-gradient(transparent 67%,#794d5380 80%,#714246 81%,#4b2e42),url(./banner.webp) top center/100% auto no-repeat} .order{height:100%;display:flex;flex-direction:column;justify-content:end;min-width:0}.ticket{width:100%;border-radius:1.3cqw;background:linear-gradient(100deg,#eac489,#fff7dd 12%,#fff6d7 88%,#eac489);border-color:#bb7e54;box-shadow:0 .6cqw #714238;overflow:visible}.ticket span{height:8cqw;min-height:0;font-size:2.95cqw}.ticket i{width:11cqw;transform:translateY(-1.5cqw)}.ticket b{background:linear-gradient(#a26650,#713a3b);color:#fff2b8;font-size:2.9cqw;padding:.4cqw}.ready b{background:linear-gradient(#8bc060,#428552);color:white}#board{background:#ebe4f4;border:.65cqw solid #aa97bf;padding:2cqw;margin:1cqw 2cqw;outline:0;box-shadow:inset 0 0 2cqw #fff,0 .6cqw 1.5cqw #5e507752}.cell,.cell.gen{aspect-ratio:1;border:0;background:#f3eff6;border-radius:5%}.cell:nth-child(even){background:#e2d8e9}.cell.sel{box-shadow:inset 0 0 0 .8cqw #56deee;background:#fff7cd;border-radius:15%}.cell.pair{box-shadow:inset 0 0 0 .45cqw #57c3c3}.cell sup{font-size:2.25cqw;color:#704d49;right:0;bottom:0;background:#fff6e9c9;padding:0 .65cqw}.gen sup{font-size:4.5cqw;color:#32e2ff;text-shadow:1px 1px 1px #285696,-1px -1px 1px #285696;background:transparent;line-height:1}.tick{top:auto;bottom:0;left:0;background:#65ad44;color:white}.sprite{display:block;aspect-ratio:1;background:url(./items.webp) no-repeat;background-size:600% 600%;background-position:var(--x) var(--y);filter:drop-shadow(0 1px 1px #46281d42);pointer-events:none}.cell .sprite{position:absolute;inset:1%}.row .sprite{width:45px}.grid .sprite{width:80%;margin:auto}.pop .sprite{animation:pop .3s}.pop:after{content:'✦';position:absolute;top:0;left:30%;color:#ffd35d;text-shadow:0 0 5px white;font-size:6cqw;pointer-events:none;animation:spark .55s both}@keyframes spark{to{transform:translateY(-110%) scale(1.6);opacity:0}}
 aside{background:#fffcf0;border:1px solid #daa862;border-radius:3cqw;margin:1.5cqw 2cqw;padding:1cqw 2cqw;height:13cqw}aside button{padding:1.4cqw!important}aside .detail{width:10cqw;position:relative;padding:0!important}aside .detail:after{content:'i';background:#429ebd;color:white;border-radius:50%;position:absolute;top:0;right:0;width:3.6cqw}footer{background:linear-gradient(#f1e8f055,#ad9ac7);color:#563958;font-weight:bold;padding:0 1cqw 1cqw;font-size:2.9cqw}footer .sprite,footer .mapicon{width:8cqw;margin:auto}.mapicon{display:block;aspect-ratio:1;background:url(./town.webp) 22% 12%/240%;border-radius:50%;border:2px solid #ffe7a2}dialog{background:#fffdf2;border:4px solid #83afa6;box-shadow:0 0 0 2px #f8d698}.grid button{background:#e3eff7}.grid button.selected{outline:3px solid #59cada}.land{position:relative;background:url(./town.webp) center/cover;aspect-ratio:9/16;width:100%}.pin{position:absolute;transform:translate(-50%,-50%);padding:1.2cqw 2cqw;border-radius:4cqw;background:#fff6dfea;color:#704025;font-weight:bold;box-shadow:0 3px 6px #44241570;border:2px solid #e0aa5c;font-size:3.2cqw}.pin progress{width:100%;height:1.8cqw;display:block;accent-color:#248064}.townbar{position:absolute;bottom:2%;left:4%;right:4%;background:#fff9e6f5;border:2px solid #eac278;padding:2cqw;border-radius:3cqw;font-size:3.4cqw}.townbar button{float:right}.townmode #board,.townmode #orders,.townmode aside,.townmode footer{display:none}#town:empty{display:none}.townmode #town{display:block}
-.ticket i .sprite{display:block;height:auto;width:100%}.order .ticket>span{display:flex}.ticket i svg{width:100%}.land{max-height:88dvh}.cell .sprite{border-radius:8%}.detail .sprite{width:100%}</style><main><header><strong>云间小铺</strong><button id="lv" onclick="show('成就')"></button><span id="money"></span><button id="energy" onclick="show('商店')"></button></header><section id="town"></section><section id="orders"></section><section id="board"></section><aside></aside><footer></footer></main><dialog><div class="row"><h2></h2><button class="soft" onclick="dlg.close()">关闭</button></div><article></article></dialog><div id="toast" role="status"></div><div id="ghost"></div><input type="file" hidden accept=".json"><script>
+.ticket i .sprite{display:block;height:auto;width:100%}.order .ticket>span{display:flex}.ticket i svg{width:100%}.land{max-height:88dvh}.cell .sprite{border-radius:8%}.detail .sprite{width:100%}main{width:min(100vw,46.3dvh,550px);min-width:min(100vw,290px);background:linear-gradient(140deg,#aaa0cb,#ece4fa 50%,#bcb2df)}.cell,.cell:nth-child(even){border-radius:4%;background:#f2edf4}.cell:nth-child(even){background:#e2d9e9}.cell.sel,.cell.sel:nth-child(even){background:#f7f2fb;box-shadow:none;z-index:1}.cell.sel:before{content:'';position:absolute;inset:-4%;border:1.25cqw solid #64ecff;border-radius:22%;clip-path:polygon(0 0,32% 0,32% 32%,68% 32%,68% 0,100% 0,100% 32%,69% 32%,69% 68%,100% 68%,100% 100%,68% 100%,68% 69%,32% 69%,32% 100%,0 100%,0 68%,31% 68%,31% 32%,0 32%);filter:drop-shadow(0 1px #428cab)}.cell sup{font-size:2.1cqw;color:#786188;background:#fff8;bottom:0}.cell.gen sup{font-size:4.8cqw;color:#4ce9ff;background:none}.cell .sprite{inset:0}.sprite.goods{background-size:700% 600%}.tick{left:auto;right:0;bottom:0;background:#6fbb49;font-weight:900}.cell:has(.tick) sup{left:0;right:auto}.cell.gen:nth-child(odd) sup{color:#ea91ff}.ticket{font-size:2.8cqw}.ticket i .sprite{position:relative}.ticket span{white-space:nowrap}aside{font-size:3cqw}footer{padding-bottom:1cqw}.land{max-height:none}#orders{height:48cqw}#board{box-shadow:inset 0 0 0 .4cqw #d8cde9,inset 0 0 2cqw white,0 1cqw 2cqw #61577f42}</style><main><header><strong>云间小铺</strong><button id="lv" onclick="show('成就')"></button><span id="money"></span><button id="energy" onclick="show('商店')"></button></header><section id="town"></section><section id="orders"></section><section id="board"></section><aside></aside><footer></footer></main><dialog><div class="row"><h2></h2><button class="soft" onclick="dlg.close()">关闭</button></div><article></article></dialog><div id="toast" role="status"></div><div id="ghost"></div><input type="file" hidden accept=".json"><script>
 
 const $=q=>document.querySelector(q), board=$('#board'),dlg=$('dialog'),ghost=$('#ghost'),range=n=>Array.from({length:n},(_,i)=>i)
-const goods=`茶园 茶芽 嫩叶 青茶 春茗 碧螺春 白毫 银针 龙井 兰香 竹露 云雾 雪顶 仙茗
-花圃 花苞 桃花 海棠 芍药 牡丹 山茶 金桂 叠锦 玉兰 绣球 花雨 霓裳 百花王
-玉坊 碎玉 玉珠 玉扣 翠环 同心佩 玉璧 玲珑坠 双鱼佩 龙纹璧 和田璧 沧海 月华 昆仑玉
-米铺 稻穗 谷粒 糙米 香米 珍珠米 米饭 粢饭 桂花饭 荷叶饭 什锦饭 八宝饭 御膳 丰年
-果园 青梅 红梅 蜜桃 脆梨 香橙 石榴 金桔 蟠桃 朱果 灵果 丹霞 玉露 长生果
-绣楼 丝线 丝团 绢布 绫罗 彩缎 锦缎 云锦 蜀锦 织金 孔雀锦 流云 凤凰锦 天衣
-酒窖 小曲 米酿 清酒 甜醪 桂花酒 桃花酿 青梅酿 竹叶青 女儿红 梨花白 仙人醉 琼浆 瑶池酒
-文阁 竹简 素笺 花笺 字帖 手札 诗卷 词集 游记 唐诗 宋词 山海经 古籍 传世卷
-香坊 香丸 香饼 松香 丁香 白檀 青檀 沉香 龙涎香 云麝 瑞脑 迦南 仙篆 九重香
-瓷窑 陶坯 陶瓶 素瓷 青瓷 白瓷 粉彩 斗彩 钧瓷 汝瓷 釉里红 天青 云鹤 千秋瓶
-灯市 纸灯 纱灯 花灯 宫灯 绢灯 走马灯 玉灯 兔灯 莲灯 金灯 琉璃灯 星灯 长明灯
-饼铺 米糕 蜜糕 桃酥 桂花糕 豆沙糕 绿豆糕 枣泥糕 芙蓉糕 千层酥 莲蓉酥 如意糕 玉露糕 云片糕`.split('\n').map(x=>x.split(' '))
-const type=x=>x>>4,tier=x=>x&15,nameOf=x=>goods[type(x)][tier(x)],key='yunshop.v1'
-const svg=(body,cl='art')=>`<svg class="${cl}" viewBox="0 0 80 80" stroke="#58382d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${body}</svg>`,p=(d,c='none')=>`<path d="${d}" fill="${c}"/>`,e=(x,y,r,h,c)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="${c}"/>`,group=(t,a)=>`<g transform="${t}">${a}</g>`,gold='#ffce61',iv='#fff5cf',red='#e75c47',hair='#34313e'
+const goods=`孔雀苑 翠翎 双翎 三色翎 青羽扇 碧羽扇 流苏扇 金羽面具 鎏金扇 点翠钗 孔雀披风 孔雀冠 蓝孔雀 金孔雀
+百花亭 小雏菊 雏菊簇 芙蓉 粉花束 春日花束 花篮 绣球篮 插花 牡丹瓶 花环 花车 花架 花泉
+玉匣 玉石 玉珠 玉扣 玉环 翠镯 如意坠 双鱼佩 玉簪 玉梳 玉冠 玉龙 玉凤 玉山
+石磨 米粒 白米饭 炒饭 饭团 蛋卷 饺子 小笼包 饭卷 香粥 馄饨 炒面 烤鸭 满汉席
+豆坊 麦穗 谷粒 面粉 面团 方豆腐 荷叶豆腐 豆腐卷 豆腐片 煎豆腐 麻婆豆腐 暖锅 豆腐宴 蒸笼
+织机 棉枝 双棉枝 棉团 棉线 线轴 棉布 布叠 丝卷 锦缎 绣帕 绣扇 绸衣 嫁衣
+酒肆 陶杯 酒壶 青酒瓶 陶罐 封坛酒 红瓷瓶 青花壶 银壶 酒葫芦 酒盘 金壶 酒桶 酒架
+星象台 阴阳石 平安符 星书 朱砂册 白晶 桃木剑 铜钱结 铜牌 拂尘 金铃 金塔 罗盘 星盘
+木工坊 木槌 双槌 木斧 木料 木板 锯子 工具箱 木凳 桌椅 圈椅 书架 屏风 雕花床
+茶楼 茶芽 嫩叶 青茶 清茗 瓷杯 盖碗 茶壶 茶盘 茶具 铜壶 茶罐 茶案 茶亭
+灯市 竹签 双签 签筒 纸卷 小灯 红灯笼 流苏灯 宫灯 兔灯 莲花灯 金灯 天灯 灯树
+糕点铺 米糕 月饼 豆沙包 桃酥 寿桃 莲花酥 糯米糍 糖水 桂花糕 汤圆 花糕 糕塔 金玉盘`.split('\n').map(x=>x.split(' '))
+const type=x=>x>>4,tier=x=>x&15,nameOf=x=>goods[type(x)][tier(x)],key='yunshop.dev3'
 function sprite(i){return `<span class="sprite" style="--x:${i%6*20}%;--y:${Math.floor(i/6)*20}%"></span>`}
 function art(x){
  if(x==null)return ''
- let t=type(x),l=tier(x)
- if(!l)return sprite(18+t)
- if(t<6&&l<=3)return sprite(3*t+l-1)
- return vector(x)
+ let t=type(x),l=tier(x),sheet=Math.floor(t/3),idx=t%3*14+(l?l-1:13)
+ return `<span class="sprite goods" style="background-image:url(./goods${sheet}.webp);--x:${idx%7*100/6}%;--y:${Math.floor(idx/7)*20}%"></span>`
 }
 const sites=['听雨茶楼','海棠亭','流光灯市','溪边磨坊'],benefits=['每级增加 5% 订单收入','每级增加 3% 二级产物概率','每级增加 1 点交单经验','每级增加 1 点交单体力']
 function migrate(){
@@ -36,7 +33,7 @@ function migrate(){
  if(!nat(s.wood))s.wood=0
  if(!arr(s.daily,nat)||s.daily.length!==3||s.date!==day()){s.date=day();s.daily=[0,0,0]}
 }
-function town(){
+function openVillage(){
  migrate()
  $('main').className='townmode'
  $('#town').innerHTML=`<div class="land">${sites.map((n,i)=>`<button class="pin" style="left:${[25,74,24,69][i]}%;top:${[22,29,56,65][i]}%" onclick="show('修建',${i})">${n} · ${s.build[i]*20}%<progress max="5" value="${s.build[i]}"></progress></button>`).join('')}<div class="townbar"><button class="act" onclick="leaveTown()">返回合成</button>工料 ${s.wood}　·　修建 ${s.build.reduce((a,b)=>a+b,0)}/20<small>交付订单得工料，点建筑修建</small><button class="soft" onclick="show('日常')">今日委托</button></div></div>`
@@ -45,11 +42,11 @@ function leaveTown(){$('main').className='';$('#town').innerHTML='';render()}
 function buildSite(i){
  let n=s.build[i],fee=30*(n+1)
  if(n>=5||s.coins<fee||s.wood<n+1)return
- s.coins-=fee;s.wood-=n+1;s.build[i]++;dlg.close();render();town();note(sites[i]+'修建完成 '+s.build[i]*20+'%')
+ s.coins-=fee;s.wood-=n+1;s.build[i]++;dlg.close();render();openVillage();note(sites[i]+'修建完成 '+s.build[i]*20+'%')
 }
 function dailyReward(){
  migrate();if(s.daily[2]||s.daily[0]<12||s.daily[1]<3)return
- s.daily[2]=1;s.wood+=3;s.coins+=80;render();town();show('日常')
+ s.daily[2]=1;s.wood+=3;s.coins+=80;render();openVillage();show('日常')
 }
 function route(i){
  return `<div class="grid">${goods[i].slice(1).map((label,j)=>{
@@ -57,27 +54,12 @@ function route(i){
  return `<button class="${s.b[sel]===x?'selected':''}" onclick="show('物品',${x})">${art(x)}${label}<small>${j+1}级 ${count?'×'+count:s.seen.includes(x)?'✓':''}</small></button>`}).join('')}</div>`+row(i*16,'产自 · '+goods[i][0],gens().includes(i*16)?btn('定位',`locate(${i*16})`):btn('去开张',`show('商店')`))
 }
 function locate(x){dlg.close();leaveTown();focusGen=x;sel=-1;render()}
-function vector(x){
-if(x==null)return ''
-let t=type(x),l=tier(x),c=`hsl(${[104,346,161,42,10,281,356,35,24,190,3,37][t]+(l-1)*5} 65% ${l%2?57:67}%)`,a='',leaf=p('M40 60Q10 39 40 8Q68 39 40 60',c)+p('M40 65V25M40 48L30 36M40 42L49 31'),rim=p('M24 26Q40 30 56 26L57 32Q40 36 23 32Z',gold)
-if(t===0||t===3&&l<5)a=range(Math.min(5,l)).map((_,i)=>group(`rotate(${(i-(Math.min(l,5)-1)/2)*27} 40 61)`,leaf)).join('')
-if(t===1)a=p('M39 67Q7 61 11 44Q31 42 39 67M39 67Q68 61 69 44Q47 43 39 67','#6da549')+range(5+l%4).map((_,i)=>group(`rotate(${360*i/(5+l%4)} 40 35)`,e(40,22,11,16,c))).join('')+e(40,35,10,10,gold)
-if(t===2)a=p('M40 7L55 21 40 40 25 21Z',gold)+e(40,42,22+l*.45,22+l*.45,c)+e(40,42,6+l%5,6+l%5,iv)+p('M24 38Q24 31 33 26',iv)+e(40,18,6,5,red)
-if(t===3&&l>=5||t===0&&l>=5||t===8)a=e(40,35,24,16,t===3?iv:c)+p('M10 35Q40 42 70 35Q64 65 40 65T10 35',t===3?c:iv)+e(40,36,29,6,t===3?iv:c)+p('M16 46Q40 54 64 46')+e(40,53,5,5,gold)
-if(t===4)a=e(40,44,23+l%6,24,c)+p('M40 27Q40 15 35 11M41 21Q43 4 64 11Q56 26 41 21','#86b952')+e(27,36,4,6,iv)
-if(t===5||t===7)a=group('rotate(-22 40 40)',p('M14 17H65V62H14Z',t===7?iv:c)+e(15,40,7,25,gold)+e(65,40,6,25,gold)+p('M30 19H47V61H30Z',red)+e(38,40,8,8,gold))
-if(t===6||t===9)a=p(t===6?'M25 18H55L52 30Q83 46 56 66H24Q-3 46 28 30Z':'M25 10H55Q42 30 55 34Q74 49 55 68H25Q6 49 25 34Q38 30 25 10',c)+rim+p('M40 36L55 50 40 64 25 50Z',iv)+e(40,50,5,5,red)
-if(t===10)a=p('M40 7V76M34 65V74M46 65V74')+e(40,39,29,24,c)+e(40,39,16,24,c)+e(40,16,14,5,gold)+e(40,62,14,5,gold)+e(40,39,8,8,gold)
-if(t===11)a=e(40,48,31,20,'#bf713a')+e(40,39,31,21,c)+range(6).map((_,i)=>group(`rotate(${60*i} 40 38)`,e(40,28,5,7,iv))).join('')+e(40,38,6,6,red)
-if(!l)a=p('M9 36H71L64 68H16Z','#b8763f')+p('M10 45H70V53H10Z',gold)+group('translate(15 0) scale(.62)',art(x+1).split('aria-hidden="true">')[1].split('</svg>')[0])+p('M8 34H72V42H8Z',gold)+`<text x="40" y="64" stroke="none" fill="white" font-size="21" font-weight="bold" text-anchor="middle">${nameOf(x)[0]}</text>`
-return svg(a+(l>=6?p('M63 4L66 13 75 16 66 19 63 28 60 19 51 16 60 13Z',gold):''))
-}
-let s={b:Array(63).fill(null),bag:[],cap:12,coins:150,en:80,time:Date.now(),xp:0,done:0,merges:0,quests:[2,19,35],people:[0,1,2],free:false,day:'',claims:[],mult:1,drop:12,seen:[]}
-;[1,1,17,34,33,33,17,3,4,18,17,2,18,5,50,51,49,20,36,34,49,65,66,65,82,81,81,83].forEach((x,i)=>s.b[7+i]=x)
-;[0,16,32,48,64,80].forEach((x,i)=>s.b[56+i+(i>2?1:0)]=x)
+let s={edition:3,b:Array(63).fill(null),bag:[],cap:12,coins:150,en:80,time:Date.now(),xp:0,done:0,merges:0,quests:[2,19,35],people:[0,1,2],free:false,day:'',claims:[],mult:1,drop:12,seen:[]}
+;[1,1,17,34,33,33,17,3,4,18,17,50,18,5,82,81,49,20,36,34,49,65,66,65,82,81,81,83,97,98,99,50,67,68,85,114,115,116,130,129,129,96,112,128].forEach((x,i)=>s.b[7+i]=x)
+;[0,16,80,48,64,32].forEach((x,i)=>s.b[56+i+(i>2?1:0)]=x)
 const validItem=x=>Number.isInteger(x)&&x>=0&&x<192&&tier(x)<=13,ordinary=x=>validItem(x)&&tier(x)>0,nat=x=>Number.isSafeInteger(x)&&x>=0,arr=(a,test)=>Array.isArray(a)&&a.every(test)
 function valid(o){
-if(!o||!arr(o.b,x=>x===null||validItem(x))||o.b.length!==63)return false
+if(!o||o.edition!==3||!arr(o.b,x=>x===null||validItem(x))||o.b.length!==63)return false
 let gens=o.b.filter(x=>x!==null&&!tier(x))
 return gens.length>=1&&new Set(gens).size===gens.length&&arr(o.b.concat(o.bag,o.quests),x=>x===null||validItem(x)&&gens.includes(type(x)*16))&&arr(o.bag,ordinary)&&o.bag.length<=o.cap&&o.cap<=60&&arr(o.quests,ordinary)&&o.quests.length===3&&arr(o.people,x=>nat(x)&&x<6)&&o.people.length===3&&[o.cap,o.coins,o.en,o.time,o.xp,o.done,o.merges].every(nat)&&o.en<=80&&typeof o.day==='string'&&typeof o.free==='boolean'&&[1,2,5,10].includes(o.mult)&&[0,12,40,80].includes(o.drop)&&arr(o.claims,nat)&&arr(o.seen,ordinary)
 }
@@ -95,7 +77,7 @@ else if(n>0){s.en=Math.min(80,s.en+n);s.time+=60000*n}
 }
 function stats(){
 $('#money').textContent='◉ '+s.coins.toLocaleString()
-$('#energy').textContent='ϟ '+(s.free?'∞':s.en+'/80')
+$('#energy').textContent='ϟ '+(s.free?'∞':s.en+'/80');$('#energy').title=s.free?'无限体力':s.en===80?'体力已满':'每分钟恢复一点体力'
 $('#lv').textContent='Lv.'+level()
 }
 function render(pop=-1){migrate();
@@ -106,7 +88,7 @@ let ok=s.b.includes(x)
 return `<button class="order ${ok?'ready':''}" onclick="deliver(${i})"><span class="ticket"><span><i>${art(x)}</i>${nameOf(x)}</span><b>${ok?'交付 +':'◉ '}${payout(x)}${ok?'':' · 查看'}</b></span></button>`}).join('')
 let v=s.b[sel]
 board.innerHTML=s.b.map((x,i)=>`<button data-i="${i}" aria-label="${x==null?'空格':nameOf(x)}" class="cell ${x!=null&&!tier(x)?'gen':''} ${sel===i?'sel':x!=null&&(v===x||focusGen===x)?'pair':''} ${pop===i?'pop':''}">${x==null?'':art(x)+`<sup>${tier(x)||'ϟ'}</sup>`+(s.quests.includes(x)?'<b class="tick">✓</b>':'')}</button>`).join('')
-$('aside').innerHTML=v==null?`<div><b>${s.merges?'云间集 · 已交付 '+s.done+' 单':'把两片相同的茶芽合成嫩叶'}</b><small>点闪电作坊出货 · 拖动同款合成</small></div><button class="soft" onclick="auto()">一键合成</button>`:`<button class="detail" onclick="show(\'物品\',${v})">${art(v)}</button><div><b>${nameOf(v)} · ${tier(v)}级</b><small>${tier(v)<13?'再合一次得'+nameOf(v+1):'已到最高级'} · ${goods[type(v)][0]}</small></div><button class="soft" onclick="stash()">入库</button><button class="act" onclick="sell()">卖 ${price(v)}</button>`
+$('aside').innerHTML=v==null?`<div><b>${s.merges?'云间集 · 已交付 '+s.done+' 单 · 工料 '+s.wood:'将两枚翠翎合成双翎'}</b><small>点闪电作坊出货 · 拖动同款合成</small></div><button class="soft" onclick="auto()">一键合成</button>`:`<button class="detail" onclick="show(\'物品\',${v})">${art(v)}</button><div><b>${nameOf(v)} · ${tier(v)}级</b><small>${tier(v)<13?'再合一次得'+nameOf(v+1):'已到最高级'} · ${goods[type(v)][0]}</small></div><button class="soft" onclick="stash()">入库</button><button class="act" onclick="sell()">卖 ${price(v)}</button>`
 save()
 }
 function grant(n){let old=level();s.xp+=n;if(level()>old){s.en=80;s.coins+=50;note('升至 '+level()+' 级 · 体力回满，铜钱 +50')}}
@@ -169,7 +151,7 @@ board.onlostpointercapture=board.onpointercancel=()=>{drag=null;ghost.innerHTML=
 board.onclick=e=>{if(e.detail===0&&e.target.closest('.cell'))tap(+e.target.closest('.cell').dataset.i)}
 const menus=['仓库','商店','图鉴','签到','成就','设置'],people=['云生','青舟','景明','云生','青舟','景明']
 $('footer').innerHTML=menus.map((m,i)=>`<button onclick="show('${m}')">${sprite(30+i)}${m}</button>`).join('')
-$('footer').innerHTML+=`<button onclick="town()"><span class="mapicon"></span>小镇</button>`
+$('footer').innerHTML+=`<button onclick="openVillage()"><span class="mapicon"></span>小镇</button>`
 const btn=(label,fn,ok=true)=>`<button class="${ok?'act':'soft'}" ${fn?`onclick="${fn}"`:'disabled'}>${label}</button>`,row=(x,label,b='')=>`<div class="row">${art(x)}<div>${label}</div>${b}</div>`,ach=()=>[['初来乍到',s.done,1],['手艺渐精',s.merges,30],['宾客如云',s.done,25],['百货齐备',gens().length,12],['收藏名家',s.seen.length,100],['巧夺天工',s.merges,1000]]
 function show(m,i=0){
 migrate();let h='',a=gens()
@@ -185,7 +167,7 @@ if(m==='商店')h=`仅使用游戏内铜钱 · 余额 ◉ ${s.coins}　体力 ${
 if(m==='图鉴')h=`<p>已发现 ${s.seen.length} / 156 · 点作坊查看路线</p><div class="grid">${goods.map(([label],j)=>`<button onclick="show('图鉴',${j})" style="${j===i?'background:#b3d7c3':''}">${label}</button>`).join('')}</div>`+route(i)
 if(m==='签到')h=row(164,'每天领取 60 铜钱和 20 体力',s.day===day()?'已领':btn('领取','claim(-1)'))
 if(m==='成就')h=`<p>店铺等级 ${level()} · 经验 ${s.xp%60}/60</p>`+ach().map(([label,n,t],j)=>row(38,label+`<small>${n} / ${t}</small>`,s.claims.includes(j)?'已领':btn('领 80',n>=t?`claim(${j})`:'',n>=t))).join('')
-if(m==='设置')h=`<p>点绿色作坊生产，拖到同款上升级，拖到其他格可交换。点上方顾客查看配方或交货。每分钟恢复 1 点体力，离线也有效。</p>`+row(null,'无限体力',btn(s.free?'已开':'已关','s.free=!s.free;refresh()',s.free))+row(null,'订单铜钱倍率',btn(s.mult+' 倍','s.mult=cycle([1,2,5,10],s.mult);refresh()'))+row(null,'直接产出二级物品概率',btn(s.drop+' %','s.drop=cycle([0,12,40,80],s.drop);refresh()'))+row(null,'自由补给',btn('+1000 铜钱','s.coins+=1000;refresh()'))+`<p>${db||localOK?'进度保存在本浏览器。':'浏览器无法保存，请及时备份。'}换设备或清理数据前请导出存档。</p>`+btn('导出存档','backup()')+' '+btn('导入存档',`document.querySelector('input').click()`,false)
+if(m==='设置')h=`<p>点闪电作坊生产，拖到同款上升级，拖到其他格可交换。点上方顾客查看配方或交货。每分钟恢复 1 点体力，离线也有效。</p>`+row(null,'无限体力',btn(s.free?'已开':'已关','s.free=!s.free;refresh()',s.free))+row(null,'订单铜钱倍率',btn(s.mult+' 倍','s.mult=cycle([1,2,5,10],s.mult);refresh()'))+row(null,'直接产出二级物品概率',btn(s.drop+' %','s.drop=cycle([0,12,40,80],s.drop);refresh()'))+row(null,'自由补给',btn('+1000 铜钱','s.coins+=1000;refresh()'))+`<p>${db||localOK?'开发版进度仅保存在本浏览器。':'浏览器无法保存，请及时备份。'}换设备或清理数据前请导出存档。</p>`+btn('导出存档','backup()')+' '+btn('导入存档',`document.querySelector('input').click()`,false)
 $('h2').textContent=m;$('article').innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
 function cycle(a,x){return a[(a.indexOf(x)+1)%a.length]}
@@ -210,7 +192,7 @@ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stri
 $('input').onchange=async ev=>{
 let file=ev.target.files[0];ev.target.value='';if(!file)return
 try{if(file.size>100000)throw Error();let o=JSON.parse(await file.text());if(!valid(o))throw Error()
-if(confirm(`用 ${1+Math.floor(o.xp/60)} 级存档替换当前进度？`)){s=o;sel=focusGen=-1;recover();render();dlg.close();note('存档已恢复')}}catch{alert('存档无效，原进度保留')}
+if(confirm(`用 ${1+Math.floor(o.xp/60)} 级存档替换当前进度？`)){s=o;sel=focusGen=-1;recover();render();dlg.close();note('存档已恢复')}}catch{alert('仅支持本版存档，当前进度已保留')}
 }
 async function init(){
 let local,remote
