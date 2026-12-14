@@ -3,7 +3,9 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 25%,#608980,#183e40 74%);color:#463426;font:15px system-ui,"Microsoft Yahei",sans-serif}main{width:min(100vw,56dvh,540px);min-width:min(100vw,330px);container-type:inline-size;background:#fcf1d7;box-shadow:0 10px 65px #102e3090;overflow:hidden;border-radius:15px;user-select:none;padding-bottom:0}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}button:active{filter:brightness(.91)}header,footer,aside,.row{display:flex;align-items:center;justify-content:space-between;gap:1.2cqw}header{padding:2cqw 3cqw;background:#204e48;color:#fff0c5;font-size:3.4cqw;border-bottom:3px double #d7ac68}strong,h2{font-family:KaiTi,STKaiti,serif}strong{font-size:5.4cqw;letter-spacing:.4cqw}header span{background:#123b37;padding:.8cqw 2cqw;border-radius:9px}#money{color:#ffcf65}#energy{color:#a8f2cf}#orders{display:flex;gap:2cqw;padding:3cqw 3cqw 2cqw;background:linear-gradient(#ffffff10,#fff5d966),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 155'%3E%3Crect width='400' height='155' fill='%23add8d4'/%3E%3Ccircle cx='298' cy='55' r='43' fill='%23fff2bd'/%3E%3Cpath fill='%237eb2ae' d='M0 80Q50 -26 103 48T171 60Q210 0 245 51T330 63L400 13V155H0Z'/%3E%3Cpath fill='%234d8583' d='M0 24Q50 55 89 90T209 74T320 89L400 39V155H0Z'/%3E%3C/svg%3E") center/cover}
 .order{flex:1;font-size:3cqw;position:relative}.face{width:16cqw;display:block;margin:auto}.ticket{background:#fffae9;border:1px solid #bc9559;box-shadow:0 2px 0 #986039;border-radius:2cqw;display:block;overflow:hidden;margin-top:-1cqw;position:relative}.ticket b{display:block;background:#f3deb2;padding:.8cqw 0;color:#805025}.ready b,.act{background:#247961;color:white}.ticket i{flex-shrink:0;display:inline-block;vertical-align:middle;width:10cqw;margin-right:1cqw}.ticket span{min-height:10cqw;display:flex;justify-content:center;align-items:center;font-weight:bold}.ticket em{font-style:normal;color:#b26918}
 #board{display:grid;grid-template-columns:repeat(7,1fr);background:#9d6542;border:1cqw solid #81482f;outline:1px solid #f0ca81;outline-offset:-.7cqw;padding:1cqw;touch-action:none;border-radius:2.8cqw;margin:0 1.5cqw;overflow:hidden}.cell{position:relative;background:#ffefd0;aspect-ratio:1.08;min-width:0;touch-action:none}.cell:nth-child(even){background:#f3ddb8}.cell.sel{background:#ffe391;box-shadow:inset 0 0 0 3px #d38125}.cell.pair{box-shadow:inset 0 0 0 2px #48a98b}.cell sup{position:absolute;bottom:1%;right:3%;font-size:2.45cqw;background:#fff9e8dc;color:#664126;padding:0 1cqw;border-radius:2cqw;font-weight:800}.cell svg{width:94%;position:absolute;top:0;left:3%;pointer-events:none}.cell.gen{background:linear-gradient(#cce6d2,#88bfa8);border:.35cqw solid #548a76}.gen sup{background:#176252;color:white}.tick{position:absolute;left:0;top:0;background:#24855c;color:white;border-radius:50%;font-size:2.5cqw;width:3.6cqw}.art{display:block;width:100%;filter:drop-shadow(0 2px 1px #66381130)}aside{padding:1.4cqw 3cqw;height:12cqw;font-size:3.15cqw}aside div{flex:1}small{display:block;color:#826341;font-size:.86em}.act,.soft{border-radius:10px;padding:8px 12px;font-weight:bold}.soft{background:#f4e1ba;color:#74502c}footer{background:#204e48;color:#fff2ca;padding:1.6cqw 2cqw;font-size:3.2cqw}footer button{flex:1}footer svg{width:6.4cqw;margin:auto}dialog{border:2px solid #c3985c;border-radius:20px;background:#fff6df;color:#483120;width:min(94vw,440px);max-height:84dvh;padding:18px;line-height:1.65}dialog::backdrop{background:#0e302f99}h2{margin:0;color:#23564a}.row{padding:8px 0;border-bottom:1px solid #dac29799;font-size:14px;gap:6px}.row svg{width:43px}.row div{flex:1}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.grid button{font-size:12px;background:#f6e7c9;border-radius:9px;padding:5px 0}.grid svg{width:78%;margin:auto}#toast{position:fixed;bottom:17%;left:50%;transform:translateX(-50%);pointer-events:none;z-index:5;background:#183e38f2;color:white;padding:10px 16px;border-radius:18px;font-size:14px;width:max-content;max-width:92vw}#toast:empty{display:none}#ghost{pointer-events:none;position:fixed;transform:translate(-50%,-65%);z-index:4}input{max-width:100%}@keyframes pop{50%{transform:scale(1.3)}}.pop svg{animation:pop .28s}
-</style><main><header><strong>云间小铺</strong><button id="lv" onclick="show('成就')"></button><span id="money"></span><button id="energy" onclick="show('商店')"></button></header><section id="orders"></section><section id="board"></section><aside></aside><footer></footer></main><dialog><div class="row"><h2></h2><button class="soft" onclick="dlg.close()">关闭</button></div><article></article></dialog><div id="toast" role="status"></div><div id="ghost"></div><input type="file" hidden accept=".json"><script>
+body{background:radial-gradient(ellipse at center,#d3bedd,#55527c 88%)}main{width:min(100vw,49dvh,555px);background:linear-gradient(130deg,#b0abd3,#f1e4f9 50%,#c1b3dd);box-shadow:0 0 55px #31244470;position:relative}header{background:linear-gradient(#4f4164,#79658c);padding:1.3cqw 3cqw;border-color:#edcc92}header span,#energy,#lv{color:#6e402d!important;padding:.5cqw 2cqw;border:1px solid #c69955;background:linear-gradient(#fff,#fff4d6);border-radius:6cqw;font-weight:bold}#lv{background:#caedd3}#orders{height:49cqw;padding:0 2cqw 1cqw;gap:2cqw;align-items:end;background:linear-gradient(transparent 67%,#794d5380 80%,#714246 81%,#4b2e42),url(./banner.webp) top center/100% auto no-repeat} .order{height:100%;display:flex;flex-direction:column;justify-content:end;min-width:0}.ticket{width:100%;border-radius:1.3cqw;background:linear-gradient(100deg,#eac489,#fff7dd 12%,#fff6d7 88%,#eac489);border-color:#bb7e54;box-shadow:0 .6cqw #714238;overflow:visible}.ticket span{height:8cqw;min-height:0;font-size:2.95cqw}.ticket i{width:11cqw;transform:translateY(-1.5cqw)}.ticket b{background:linear-gradient(#a26650,#713a3b);color:#fff2b8;font-size:2.9cqw;padding:.4cqw}.ready b{background:linear-gradient(#8bc060,#428552);color:white}#board{background:#ebe4f4;border:.65cqw solid #aa97bf;padding:2cqw;margin:1cqw 2cqw;outline:0;box-shadow:inset 0 0 2cqw #fff,0 .6cqw 1.5cqw #5e507752}.cell,.cell.gen{aspect-ratio:1;border:0;background:#f3eff6;border-radius:5%}.cell:nth-child(even){background:#e2d8e9}.cell.sel{box-shadow:inset 0 0 0 .8cqw #56deee;background:#fff7cd;border-radius:15%}.cell.pair{box-shadow:inset 0 0 0 .45cqw #57c3c3}.cell sup{font-size:2.25cqw;color:#704d49;right:0;bottom:0;background:#fff6e9c9;padding:0 .65cqw}.gen sup{font-size:4.5cqw;color:#32e2ff;text-shadow:1px 1px 1px #285696,-1px -1px 1px #285696;background:transparent;line-height:1}.tick{top:auto;bottom:0;left:0;background:#65ad44;color:white}.sprite{display:block;aspect-ratio:1;background:url(./items.webp) no-repeat;background-size:600% 600%;background-position:var(--x) var(--y);filter:drop-shadow(0 1px 1px #46281d42);pointer-events:none}.cell .sprite{position:absolute;inset:1%}.row .sprite{width:45px}.grid .sprite{width:80%;margin:auto}.pop .sprite{animation:pop .3s}.pop:after{content:'✦';position:absolute;top:0;left:30%;color:#ffd35d;text-shadow:0 0 5px white;font-size:6cqw;pointer-events:none;animation:spark .55s both}@keyframes spark{to{transform:translateY(-110%) scale(1.6);opacity:0}}
+aside{background:#fffcf0;border:1px solid #daa862;border-radius:3cqw;margin:1.5cqw 2cqw;padding:1cqw 2cqw;height:13cqw}aside button{padding:1.4cqw!important}aside .detail{width:10cqw;position:relative;padding:0!important}aside .detail:after{content:'i';background:#429ebd;color:white;border-radius:50%;position:absolute;top:0;right:0;width:3.6cqw}footer{background:linear-gradient(#f1e8f055,#ad9ac7);color:#563958;font-weight:bold;padding:0 1cqw 1cqw;font-size:2.9cqw}footer .sprite,footer .mapicon{width:8cqw;margin:auto}.mapicon{display:block;aspect-ratio:1;background:url(./town.webp) 22% 12%/240%;border-radius:50%;border:2px solid #ffe7a2}dialog{background:#fffdf2;border:4px solid #83afa6;box-shadow:0 0 0 2px #f8d698}.grid button{background:#e3eff7}.grid button.selected{outline:3px solid #59cada}.land{position:relative;background:url(./town.webp) center/cover;aspect-ratio:9/16;width:100%}.pin{position:absolute;transform:translate(-50%,-50%);padding:1.2cqw 2cqw;border-radius:4cqw;background:#fff6dfea;color:#704025;font-weight:bold;box-shadow:0 3px 6px #44241570;border:2px solid #e0aa5c;font-size:3.2cqw}.pin progress{width:100%;height:1.8cqw;display:block;accent-color:#248064}.townbar{position:absolute;bottom:2%;left:4%;right:4%;background:#fff9e6f5;border:2px solid #eac278;padding:2cqw;border-radius:3cqw;font-size:3.4cqw}.townbar button{float:right}.townmode #board,.townmode #orders,.townmode aside,.townmode footer{display:none}#town:empty{display:none}.townmode #town{display:block}
+.ticket i .sprite{display:block;height:auto;width:100%}.order .ticket>span{display:flex}.ticket i svg{width:100%}.land{max-height:88dvh}.cell .sprite{border-radius:8%}.detail .sprite{width:100%}</style><main><header><strong>云间小铺</strong><button id="lv" onclick="show('成就')"></button><span id="money"></span><button id="energy" onclick="show('商店')"></button></header><section id="town"></section><section id="orders"></section><section id="board"></section><aside></aside><footer></footer></main><dialog><div class="row"><h2></h2><button class="soft" onclick="dlg.close()">关闭</button></div><article></article></dialog><div id="toast" role="status"></div><div id="ghost"></div><input type="file" hidden accept=".json"><script>
 
 const $=q=>document.querySelector(q), board=$('#board'),dlg=$('dialog'),ghost=$('#ghost'),range=n=>Array.from({length:n},(_,i)=>i)
 const goods=`茶园 茶芽 嫩叶 青茶 春茗 碧螺春 白毫 银针 龙井 兰香 竹露 云雾 雪顶 仙茗
@@ -20,11 +22,42 @@ const goods=`茶园 茶芽 嫩叶 青茶 春茗 碧螺春 白毫 银针 龙井 �
 饼铺 米糕 蜜糕 桃酥 桂花糕 豆沙糕 绿豆糕 枣泥糕 芙蓉糕 千层酥 莲蓉酥 如意糕 玉露糕 云片糕`.split('\n').map(x=>x.split(' '))
 const type=x=>x>>4,tier=x=>x&15,nameOf=x=>goods[type(x)][tier(x)],key='yunshop.v1'
 const svg=(body,cl='art')=>`<svg class="${cl}" viewBox="0 0 80 80" stroke="#58382d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${body}</svg>`,p=(d,c='none')=>`<path d="${d}" fill="${c}"/>`,e=(x,y,r,h,c)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="${c}"/>`,group=(t,a)=>`<g transform="${t}">${a}</g>`,gold='#ffce61',iv='#fff5cf',red='#e75c47',hair='#34313e'
-function portrait(i){
-let c=['#dc7765','#338684','#6267a1','#a94939','#8d6288','#4f8298'][i],skin='#ffdeba'
-return svg((i%2?e(40,13,13,11,hair):e(19,21,12,12,hair)+e(61,21,12,12,hair))+e(40,41,30,30,hair)+p('M9 80Q12 58 40 58T71 80',c)+p('M25 63L41 79 55 63',iv)+e(40,43,24,22,skin)+p(i%2?'M14 47Q7 13 40 13T67 44Q53 40 47 24Q40 39 14 47':'M14 45Q9 13 40 14T66 46Q48 42 40 26Q33 40 14 45',hair)+p('M19 25Q29 15 40 18')+e(59,23,6,6,c)+e(59,23,2,2,gold)+p('M61 29V43',gold)+e(61,44,2,3,gold)+[29,51].map(x=>e(x,46,2.4,3.9,hair)+`<circle cx="${x-1}" cy="44" r="1.4" stroke="none" fill="white"/><ellipse cx="${x}" cy="53" rx="5" ry="2" fill="#fb9d8c" stroke="none"/>`).join('')+p('M36 54Q40 58 44 54')+(i===3?p('M28 54Q39 48 52 54Q40 53 40 57Z',hair):''),'face')
-}
+function sprite(i){return `<span class="sprite" style="--x:${i%6*20}%;--y:${Math.floor(i/6)*20}%"></span>`}
 function art(x){
+ if(x==null)return ''
+ let t=type(x),l=tier(x)
+ if(!l)return sprite(18+t)
+ if(t<6&&l<=3)return sprite(3*t+l-1)
+ return vector(x)
+}
+const sites=['听雨茶楼','海棠亭','流光灯市','溪边磨坊'],benefits=['每级增加 5% 订单收入','每级增加 3% 二级产物概率','每级增加 1 点交单经验','每级增加 1 点交单体力']
+function migrate(){
+ if(!arr(s.build,n=>nat(n)&&n<=5)||s.build.length!==4)s.build=[0,0,0,0]
+ if(!nat(s.wood))s.wood=0
+ if(!arr(s.daily,nat)||s.daily.length!==3||s.date!==day()){s.date=day();s.daily=[0,0,0]}
+}
+function town(){
+ migrate()
+ $('main').className='townmode'
+ $('#town').innerHTML=`<div class="land">${sites.map((n,i)=>`<button class="pin" style="left:${[25,74,24,69][i]}%;top:${[22,29,56,65][i]}%" onclick="show('修建',${i})">${n} · ${s.build[i]*20}%<progress max="5" value="${s.build[i]}"></progress></button>`).join('')}<div class="townbar"><button class="act" onclick="leaveTown()">返回合成</button>工料 ${s.wood}　·　修建 ${s.build.reduce((a,b)=>a+b,0)}/20<small>交付订单得工料，点建筑修建</small><button class="soft" onclick="show('日常')">今日委托</button></div></div>`
+}
+function leaveTown(){$('main').className='';$('#town').innerHTML='';render()}
+function buildSite(i){
+ let n=s.build[i],fee=30*(n+1)
+ if(n>=5||s.coins<fee||s.wood<n+1)return
+ s.coins-=fee;s.wood-=n+1;s.build[i]++;dlg.close();render();town();note(sites[i]+'修建完成 '+s.build[i]*20+'%')
+}
+function dailyReward(){
+ migrate();if(s.daily[2]||s.daily[0]<12||s.daily[1]<3)return
+ s.daily[2]=1;s.wood+=3;s.coins+=80;render();town();show('日常')
+}
+function route(i){
+ return `<div class="grid">${goods[i].slice(1).map((label,j)=>{
+ let x=i*16+j+1,count=s.b.filter(v=>v===x).length
+ return `<button class="${s.b[sel]===x?'selected':''}" onclick="show('物品',${x})">${art(x)}${label}<small>${j+1}级 ${count?'×'+count:s.seen.includes(x)?'✓':''}</small></button>`}).join('')}</div>`+row(i*16,'产自 · '+goods[i][0],gens().includes(i*16)?btn('定位',`locate(${i*16})`):btn('去开张',`show('商店')`))
+}
+function locate(x){dlg.close();leaveTown();focusGen=x;sel=-1;render()}
+function vector(x){
 if(x==null)return ''
 let t=type(x),l=tier(x),c=`hsl(${[104,346,161,42,10,281,356,35,24,190,3,37][t]+(l-1)*5} 65% ${l%2?57:67}%)`,a='',leaf=p('M40 60Q10 39 40 8Q68 39 40 60',c)+p('M40 65V25M40 48L30 36M40 42L49 31'),rim=p('M24 26Q40 30 56 26L57 32Q40 36 23 32Z',gold)
 if(t===0||t===3&&l<5)a=range(Math.min(5,l)).map((_,i)=>group(`rotate(${(i-(Math.min(l,5)-1)/2)*27} 40 61)`,leaf)).join('')
@@ -65,30 +98,30 @@ $('#money').textContent='◉ '+s.coins.toLocaleString()
 $('#energy').textContent='ϟ '+(s.free?'∞':s.en+'/80')
 $('#lv').textContent='Lv.'+level()
 }
-function render(pop=-1){
+function render(pop=-1){migrate();
 stats()
 s.seen=[...new Set(s.seen.concat(s.b.filter(ordinary)))]
 $('#orders').innerHTML=s.quests.map((x,i)=>{
 let ok=s.b.includes(x)
-return `<button class="order ${ok?'ready':''}" onclick="deliver(${i})">${portrait(s.people[i])}<span class="ticket"><span><i>${art(x)}</i>${nameOf(x)}</span><b>${ok?'交付 +':'◉ '}${reward(x)*s.mult}${ok?'':' · 查看'}</b></span></button>`}).join('')
+return `<button class="order ${ok?'ready':''}" onclick="deliver(${i})"><span class="ticket"><span><i>${art(x)}</i>${nameOf(x)}</span><b>${ok?'交付 +':'◉ '}${payout(x)}${ok?'':' · 查看'}</b></span></button>`}).join('')
 let v=s.b[sel]
 board.innerHTML=s.b.map((x,i)=>`<button data-i="${i}" aria-label="${x==null?'空格':nameOf(x)}" class="cell ${x!=null&&!tier(x)?'gen':''} ${sel===i?'sel':x!=null&&(v===x||focusGen===x)?'pair':''} ${pop===i?'pop':''}">${x==null?'':art(x)+`<sup>${tier(x)||'ϟ'}</sup>`+(s.quests.includes(x)?'<b class="tick">✓</b>':'')}</button>`).join('')
-$('aside').innerHTML=v==null?`<div><b>${s.merges?'云间集 · 已交付 '+s.done+' 单':'把两片相同的茶芽合成嫩叶'}</b><small>点底部绿色作坊出货 · 拖动或依次点两件合成</small></div><button class="soft" onclick="auto()">一键合成</button>`:`<div><b>${nameOf(v)} · ${tier(v)}级</b><small>${tier(v)<13?'再合一次得'+nameOf(v+1):'已到最高级'} · ${goods[type(v)][0]}</small></div><button class="soft" onclick="stash()">入库</button><button class="act" onclick="sell()">卖 ${price(v)}</button>`
+$('aside').innerHTML=v==null?`<div><b>${s.merges?'云间集 · 已交付 '+s.done+' 单':'把两片相同的茶芽合成嫩叶'}</b><small>点闪电作坊出货 · 拖动同款合成</small></div><button class="soft" onclick="auto()">一键合成</button>`:`<button class="detail" onclick="show(\'物品\',${v})">${art(v)}</button><div><b>${nameOf(v)} · ${tier(v)}级</b><small>${tier(v)<13?'再合一次得'+nameOf(v+1):'已到最高级'} · ${goods[type(v)][0]}</small></div><button class="soft" onclick="stash()">入库</button><button class="act" onclick="sell()">卖 ${price(v)}</button>`
 save()
 }
 function grant(n){let old=level();s.xp+=n;if(level()>old){s.en=80;s.coins+=50;note('升至 '+level()+' 级 · 体力回满，铜钱 +50')}}
-function spawn(x){
+function spawn(x){migrate();
 let j=s.b.lastIndexOf(null)
 if(j<0)return note('棋盘已满，请合成、入库或出售')
 recover()
 if(!s.free&&!s.en)return show('商店')
 if(!s.free)s.en--
-s.b[j]=x+1+(rand(100)<s.drop?1:0);sel=-1;render(j)
+s.b[j]=x+1+(rand(100)<s.drop+s.build[1]*3?1:0);sel=-1;render(j)
 }
 function move(i,j){
 let a=s.b[i],b=s.b[j]
 if(a==null||i===j||j<0)return
-if(a===b&&tier(a)<13){s.b[i]=null;s.b[j]++;s.merges++;grant(1);sel=-1;render(j)}
+if(a===b&&tier(a)<13){s.b[i]=null;s.b[j]++;migrate();s.merges++;s.daily[0]++;grant(1);sel=-1;render(j)}
 else{[s.b[i],s.b[j]]=[b,a];sel=-1;render()}
 }
 function tap(i){
@@ -104,15 +137,16 @@ for(let l=1;l<13;l++)for(let g of gens()){
 let x=g+l,ids=range(63).filter(i=>s.b[i]===x)
 while(ids.length>=2+s.quests.filter(q=>q===x).length){s.b[ids.pop()]=null;s.b[ids.pop()]++;n++;if(!s.seen.includes(x+1))s.seen.push(x+1)}
 }
-sel=-1;s.merges+=n;note(n?'合成 '+n+' 次，已保留订单物品':'没有可合成的闲置物品');grant(n);render()
+sel=-1;migrate();s.merges+=n;s.daily[0]+=n;note(n?'合成 '+n+' 次，已保留订单物品':'没有可合成的闲置物品');grant(n);render()
 }
-function deliver(i){
+function payout(x){return Math.round(reward(x)*s.mult*(1+s.build[0]*.05))}
+function deliver(i){migrate();
 let x=s.quests[i],j=s.b.indexOf(x)
 if(j<0){focusGen=type(x)*16;sel=-1;render();return show('订单',i)}
-let r=reward(x)*s.mult;s.b[j]=null;s.coins+=r;s.done++;sel=-1;focusGen=-1
+let r=payout(x);s.b[j]=null;s.coins+=r;s.done++;s.wood++;s.daily[1]++;s.en=Math.min(80,s.en+s.build[3]);sel=-1;focusGen=-1
 let a=gens(),next
 let choices=a.flatMap(g=>range(Math.min(12,2+Math.floor(level()/2))).map(k=>g+2+k)).filter(z=>!s.quests.includes(z));next=choices[rand(choices.length)]||a[0]+2
-s.quests[i]=next;s.people[i]=(s.people[i]+3)%6;note('交付成功 · 铜钱 +'+r);grant(8+tier(x));render()
+s.quests[i]=next;s.people[i]=(s.people[i]+3)%6;note('工料 +1 · 铜钱 +'+r);grant(8+tier(x)+s.build[2]);render()
 }
 function stash(){if(s.bag.length>=s.cap)return note('仓库已满');s.bag.push(s.b[sel]);s.b[sel]=null;sel=-1;render()}
 function sell(){s.coins+=price(s.b[sel]);s.b[sel]=null;sel=-1;render()}
@@ -133,18 +167,22 @@ if(el)d.go?move(d.i,+el.dataset.i):tap(d.i)
 }
 board.onlostpointercapture=board.onpointercancel=()=>{drag=null;ghost.innerHTML=''}
 board.onclick=e=>{if(e.detail===0&&e.target.closest('.cell'))tap(+e.target.closest('.cell').dataset.i)}
-const menus=['仓库','商店','图鉴','签到','成就','设置'],people=['阿棠','青舟','紫苏','陆掌柜','小满','云生']
-$('footer').innerHTML=menus.map((m,i)=>`<button onclick="show('${m}')">${art([80,160,115,17,38,146][i])}${m}</button>`).join('')
+const menus=['仓库','商店','图鉴','签到','成就','设置'],people=['云生','青舟','景明','云生','青舟','景明']
+$('footer').innerHTML=menus.map((m,i)=>`<button onclick="show('${m}')">${sprite(30+i)}${m}</button>`).join('')
+$('footer').innerHTML+=`<button onclick="town()"><span class="mapicon"></span>小镇</button>`
 const btn=(label,fn,ok=true)=>`<button class="${ok?'act':'soft'}" ${fn?`onclick="${fn}"`:'disabled'}>${label}</button>`,row=(x,label,b='')=>`<div class="row">${art(x)}<div>${label}</div>${b}</div>`,ach=()=>[['初来乍到',s.done,1],['手艺渐精',s.merges,30],['宾客如云',s.done,25],['百货齐备',gens().length,12],['收藏名家',s.seen.length,100],['巧夺天工',s.merges,1000]]
 function show(m,i=0){
-let h='',a=gens()
+migrate();let h='',a=gens()
+if(m==='修建'){let n=s.build[i],can=s.coins>=30*(n+1)&&s.wood>=n+1;h=row([5,19,160,51][i],sites[i]+' · '+n*20+'%')+'<p>'+benefits[i]+'</p>'+(n===5?'已全部建成':row(null,'工料 '+s.wood+'/'+(n+1)+' · 铜钱 '+s.coins+'/'+30*(n+1),btn(can?'修建':'材料不足',can?'buildSite('+i+')':'',can)))}
+if(m==='日常'){let ok=s.daily[0]>=12&&s.daily[1]>=3;h=row(2,'合成 '+s.daily[0]+'/12')+row(35,'交单 '+s.daily[1]+'/3')+row(18,'工料 +3，铜钱 +80',s.daily[2]?'已领取':btn(ok?'领取':'进行中',ok?'dailyReward()':'',ok))}
+if(m==='物品')h=row(i,nameOf(i)+' · '+tier(i)+'级','库存 '+s.bag.filter(v=>v===i).length)+route(type(i))
 if(m==='订单'){
 let x=s.quests[i],g=type(x)*16
-h=row(x,people[s.people[i]]+'想要 '+nameOf(x)+' · '+tier(x)+'级','◉ '+reward(x)*s.mult)+`<p>点棋盘上绿色的「${nameOf(g)}」生产物品，再把两个相同物品合成下一级。</p>`+range(tier(x)).map(j=>row(g+j+1,`${j+1}级 · ${nameOf(g+j+1)}`,'已有 '+s.b.filter(v=>v===g+j+1).length)).join('')+btn('查看作坊',`dlg.close();board.children[${s.b.indexOf(g)}].classList.add('sel')`)
+h=row(x,people[s.people[i]]+'想要 '+nameOf(x)+' · '+tier(x)+'级','◉ '+payout(x))+`<p>点棋盘上带闪电的「${nameOf(g)}」生产物品，再把两个相同物品合成下一级。</p>`+range(tier(x)).map(j=>row(g+j+1,`${j+1}级 · ${nameOf(g+j+1)}`,'已有 '+s.b.filter(v=>v===g+j+1).length)).join('')+btn('查看作坊',`dlg.close();board.children[${s.b.indexOf(g)}].classList.add('sel')`)
 }
 if(m==='仓库')h=`<p>已用 ${s.bag.length} / ${s.cap} 格 · 点物品取回</p><div class="grid">${s.bag.map((x,j)=>`<button onclick="take(${j})">${art(x)}${nameOf(x)}</button>`).join('')}</div>`+(!s.bag.length?'选中棋盘物品，点「入库」即可暂存。':'')
-if(m==='商店')h=`铜钱 ◉ ${s.coins}　体力 ${s.en}/80`+row(3,'体力 +20，最多 80',btn('◉ 30','buy(-1)',s.coins>=30&&s.en<80))+row(80,'仓库扩充 4 格',btn(s.cap===60?'已满':'◉ 100','buy(-2)',s.coins>=100&&s.cap<60))+goods.map(([label],j)=>row(j*16,label,a.includes(j*16)?'已开张':btn('◉ 80',`buy(${j})`,s.coins>=80))).join('')
-if(m==='图鉴')h=`<p>已发现 ${s.seen.length} / 156 · 点作坊查看路线</p><div class="grid">${goods.map(([label],j)=>`<button onclick="show('图鉴',${j})" style="${j===i?'background:#b3d7c3':''}">${label}</button>`).join('')}</div>`+range(13).map(j=>row(i*16+j+1,(j+1)+'级 · '+goods[i][j+1],s.seen.includes(i*16+j+1)?'✓':'待发现')).join('')
+if(m==='商店')h=`仅使用游戏内铜钱 · 余额 ◉ ${s.coins}　体力 ${s.en}/80`+row(3,'体力 +20，最多 80',btn('◉ 30','buy(-1)',s.coins>=30&&s.en<80))+row(80,'仓库扩充 4 格',btn(s.cap===60?'已满':'◉ 100','buy(-2)',s.coins>=100&&s.cap<60))+goods.map(([label],j)=>row(j*16,label,a.includes(j*16)?'已开张':btn('◉ 80',`buy(${j})`,s.coins>=80))).join('')
+if(m==='图鉴')h=`<p>已发现 ${s.seen.length} / 156 · 点作坊查看路线</p><div class="grid">${goods.map(([label],j)=>`<button onclick="show('图鉴',${j})" style="${j===i?'background:#b3d7c3':''}">${label}</button>`).join('')}</div>`+route(i)
 if(m==='签到')h=row(164,'每天领取 60 铜钱和 20 体力',s.day===day()?'已领':btn('领取','claim(-1)'))
 if(m==='成就')h=`<p>店铺等级 ${level()} · 经验 ${s.xp%60}/60</p>`+ach().map(([label,n,t],j)=>row(38,label+`<small>${n} / ${t}</small>`,s.claims.includes(j)?'已领':btn('领 80',n>=t?`claim(${j})`:'',n>=t))).join('')
 if(m==='设置')h=`<p>点绿色作坊生产，拖到同款上升级，拖到其他格可交换。点上方顾客查看配方或交货。每分钟恢复 1 点体力，离线也有效。</p>`+row(null,'无限体力',btn(s.free?'已开':'已关','s.free=!s.free;refresh()',s.free))+row(null,'订单铜钱倍率',btn(s.mult+' 倍','s.mult=cycle([1,2,5,10],s.mult);refresh()'))+row(null,'直接产出二级物品概率',btn(s.drop+' %','s.drop=cycle([0,12,40,80],s.drop);refresh()'))+row(null,'自由补给',btn('+1000 铜钱','s.coins+=1000;refresh()'))+`<p>${db||localOK?'进度保存在本浏览器。':'浏览器无法保存，请及时备份。'}换设备或清理数据前请导出存档。</p>`+btn('导出存档','backup()')+' '+btn('导入存档',`document.querySelector('input').click()`,false)
