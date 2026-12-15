@@ -197,7 +197,7 @@ try{if(file.size>100000)throw Error();let o=JSON.parse(await file.text());if(!va
 if(confirm(`用 ${1+Math.floor(o.xp/60)} 级存档替换当前进度？`)){s=o;sel=focusGen=-1;recover();render();dlg.close();note('存档已恢复')}}catch{alert('仅支持本版存档，当前进度已保留')}
 }
 const read=(k,f=null)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
-function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+function saveYunPreference(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 const prefs=read('yun.audio.1',{music:true,effects:true,bgm:36,fx:56})
 let ctx,musicBus,fxBus,echo,nextBeat=0,step=0,clock
 function adjust(){
@@ -256,8 +256,17 @@ function sound(kind){
 document.addEventListener('pointerdown',e=>{wake();if(e.target.closest('button'))sound('tap')},true)
 document.addEventListener('keydown',e=>{wake();if(e.key==='Enter'||e.key===' ')sound('tap')},true)
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ctx?.suspend().catch(()=>{});flush(true)}else{if(ctx)wake();if(account&&!boot)sync()}})
+function changeSound(field,input){
+ if(input){
+  prefs[field]=Number(input.value)
+  input.nextElementSibling.textContent=input.value+'%'
+ }else prefs[field]=!prefs[field]
+ saveYunPreference('yun.audio.1',prefs)
+ adjust()
+ if(!input){score();sound('merge');show('设置')}
+}
 function audioPanel(){
- return `<h3>听雨 · 声音设置</h3>`+[['music','bgm','古风轻音乐'],['effects','fx','点击与合成音效']].map(([flag,vol,title])=>`<div class="row"><div>${title}<br><input aria-label="${title}音量" type="range" min="0" max="100" value="${prefs[vol]}" oninput="prefs.${vol}=+this.value;this.nextElementSibling.textContent=this.value+'%';adjust();write('yun.audio.1',prefs)" onchange="sound('merge')"><output>${prefs[vol]}%</output></div>${btn(prefs[flag]?'已开启':'已关闭',`prefs.${flag}=!prefs.${flag};write('yun.audio.1',prefs);adjust();score();sound('merge');show('设置')`,prefs[flag])}</div>`).join('')
+ return `<h3>听雨 · 声音设置</h3>`+[['music','bgm','古风轻音乐'],['effects','fx','点击与合成音效']].map(([flag,vol,title])=>`<div class="row"><div>${title}<br><input aria-label="${title}音量" type="range" min="0" max="100" value="${prefs[vol]}" oninput="changeSound('${vol}',this)" onchange="sound('merge')"><output>${prefs[vol]}%</output></div>${btn(prefs[flag]?'已开启':'已关闭',`changeSound('${flag}')`,prefs[flag])}</div>`).join('')
 }
 const endpoint='https://save-ga.bzzp.de/',sessionKey='yun.session.1',cacheKey=a=>'yun.profile.'+a.code.slice(0,20)
 let lastSaved="",account=null,statusText='',delay,locked=false,pending=false,cloudConflict=null,writing=false,boot=true,originalGuest
@@ -269,7 +278,7 @@ function badge(t){
 }
 function persist(){
  if(!account)return
- localOK=write(cacheKey(account),{nickname:account.nickname,rev:account.rev,updated:account.updated,dirty:pending,state:s})
+ localOK=saveYunPreference(cacheKey(account),{nickname:account.nickname,rev:account.rev,updated:account.updated,dirty:pending,state:s})
 }
 function changed(){
  if(!account||boot)return
@@ -360,7 +369,7 @@ async function sign(e,create){
  if(create)r={...r,nickname,state:snap}
  if(!usable(r))throw Error('data')
  originalGuest=JSON.parse(JSON.stringify(s));applyCloud({code},r)
- let ok=write(sessionKey,code)
+ let ok=saveYunPreference(sessionKey,code)
  show('账号');$('#authError').textContent=!ok?'浏览器无法保持登录，请务必复制存档码。':create?'账号已建立，当前进度已上传。请立即复制存档码。':'登录成功'
  }catch(e){err.textContent=e.message==='404'?'未找到账号，请检查存档码':'连接失败，请稍后重试，原进度保留。'}
  finally{locked=false;dlg.oncancel=null;$('dialog .soft').disabled=false}
