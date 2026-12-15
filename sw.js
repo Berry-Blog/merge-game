@@ -1,4 +1,4 @@
-const key='yunshop-static-v3'
+const key='yunshop-static-v4'
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','./index.html','./app.webmanifest','./town.webp','./items.webp','./banner.webp','./goods0.webp','./goods1.webp','./goods2.webp','./goods3.webp'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{

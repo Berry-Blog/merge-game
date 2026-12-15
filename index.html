@@ -5,7 +5,7 @@
 #board{display:grid;grid-template-columns:repeat(7,1fr);background:#9d6542;border:1cqw solid #81482f;outline:1px solid #f0ca81;outline-offset:-.7cqw;padding:1cqw;touch-action:none;border-radius:2.8cqw;margin:0 1.5cqw;overflow:hidden}.cell{position:relative;background:#ffefd0;aspect-ratio:1.08;min-width:0;touch-action:none}.cell:nth-child(even){background:#f3ddb8}.cell.sel{background:#ffe391;box-shadow:inset 0 0 0 3px #d38125}.cell.pair{box-shadow:inset 0 0 0 2px #48a98b}.cell sup{position:absolute;bottom:1%;right:3%;font-size:2.45cqw;background:#fff9e8dc;color:#664126;padding:0 1cqw;border-radius:2cqw;font-weight:800}.cell svg{width:94%;position:absolute;top:0;left:3%;pointer-events:none}.cell.gen{background:linear-gradient(#cce6d2,#88bfa8);border:.35cqw solid #548a76}.gen sup{background:#176252;color:white}.tick{position:absolute;left:0;top:0;background:#24855c;color:white;border-radius:50%;font-size:2.5cqw;width:3.6cqw}.art{display:block;width:100%;filter:drop-shadow(0 2px 1px #66381130)}aside{padding:1.4cqw 3cqw;height:12cqw;font-size:3.15cqw}aside div{flex:1}small{display:block;color:#826341;font-size:.86em}.act,.soft{border-radius:10px;padding:8px 12px;font-weight:bold}.soft{background:#f4e1ba;color:#74502c}footer{background:#204e48;color:#fff2ca;padding:1.6cqw 2cqw;font-size:3.2cqw}footer button{flex:1}footer svg{width:6.4cqw;margin:auto}dialog{border:2px solid #c3985c;border-radius:20px;background:#fff6df;color:#483120;width:min(94vw,440px);max-height:84dvh;padding:18px;line-height:1.65}dialog::backdrop{background:#0e302f99}h2{margin:0;color:#23564a}.row{padding:8px 0;border-bottom:1px solid #dac29799;font-size:14px;gap:6px}.row svg{width:43px}.row div{flex:1}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.grid button{font-size:12px;background:#f6e7c9;border-radius:9px;padding:5px 0}.grid svg{width:78%;margin:auto}#toast{position:fixed;bottom:17%;left:50%;transform:translateX(-50%);pointer-events:none;z-index:5;background:#183e38f2;color:white;padding:10px 16px;border-radius:18px;font-size:14px;width:max-content;max-width:92vw}#toast:empty{display:none}#ghost{pointer-events:none;position:fixed;transform:translate(-50%,-65%);z-index:4}input{max-width:100%}@keyframes pop{50%{transform:scale(1.3)}}.pop svg{animation:pop .28s}
 body{background:radial-gradient(ellipse at center,#d3bedd,#55527c 88%)}main{width:min(100vw,49dvh,555px);background:linear-gradient(130deg,#b0abd3,#f1e4f9 50%,#c1b3dd);box-shadow:0 0 55px #31244470;position:relative}header{background:linear-gradient(#4f4164,#79658c);padding:1.3cqw 3cqw;border-color:#edcc92}header span,#energy,#lv{color:#6e402d!important;padding:.5cqw 2cqw;border:1px solid #c69955;background:linear-gradient(#fff,#fff4d6);border-radius:6cqw;font-weight:bold}#lv{background:#caedd3}#orders{height:49cqw;padding:0 2cqw 1cqw;gap:2cqw;align-items:end;background:linear-gradient(transparent 67%,#794d5380 80%,#714246 81%,#4b2e42),url(./banner.webp) top center/100% auto no-repeat} .order{height:100%;display:flex;flex-direction:column;justify-content:end;min-width:0}.ticket{width:100%;border-radius:1.3cqw;background:linear-gradient(100deg,#eac489,#fff7dd 12%,#fff6d7 88%,#eac489);border-color:#bb7e54;box-shadow:0 .6cqw #714238;overflow:visible}.ticket span{height:8cqw;min-height:0;font-size:2.95cqw}.ticket i{width:11cqw;transform:translateY(-1.5cqw)}.ticket b{background:linear-gradient(#a26650,#713a3b);color:#fff2b8;font-size:2.9cqw;padding:.4cqw}.ready b{background:linear-gradient(#8bc060,#428552);color:white}#board{background:#ebe4f4;border:.65cqw solid #aa97bf;padding:2cqw;margin:1cqw 2cqw;outline:0;box-shadow:inset 0 0 2cqw #fff,0 .6cqw 1.5cqw #5e507752}.cell,.cell.gen{aspect-ratio:1;border:0;background:#f3eff6;border-radius:5%}.cell:nth-child(even){background:#e2d8e9}.cell.sel{box-shadow:inset 0 0 0 .8cqw #56deee;background:#fff7cd;border-radius:15%}.cell.pair{box-shadow:inset 0 0 0 .45cqw #57c3c3}.cell sup{font-size:2.25cqw;color:#704d49;right:0;bottom:0;background:#fff6e9c9;padding:0 .65cqw}.gen sup{font-size:4.5cqw;color:#32e2ff;text-shadow:1px 1px 1px #285696,-1px -1px 1px #285696;background:transparent;line-height:1}.tick{top:auto;bottom:0;left:0;background:#65ad44;color:white}.sprite{display:block;aspect-ratio:1;background:url(./items.webp) no-repeat;background-size:600% 600%;background-position:var(--x) var(--y);filter:drop-shadow(0 1px 1px #46281d42);pointer-events:none}.cell .sprite{position:absolute;inset:1%}.row .sprite{width:45px}.grid .sprite{width:80%;margin:auto}.pop .sprite{animation:pop .3s}.pop:after{content:'✦';position:absolute;top:0;left:30%;color:#ffd35d;text-shadow:0 0 5px white;font-size:6cqw;pointer-events:none;animation:spark .55s both}@keyframes spark{to{transform:translateY(-110%) scale(1.6);opacity:0}}
 aside{background:#fffcf0;border:1px solid #daa862;border-radius:3cqw;margin:1.5cqw 2cqw;padding:1cqw 2cqw;height:13cqw}aside button{padding:1.4cqw!important}aside .detail{width:10cqw;position:relative;padding:0!important}aside .detail:after{content:'i';background:#429ebd;color:white;border-radius:50%;position:absolute;top:0;right:0;width:3.6cqw}footer{background:linear-gradient(#f1e8f055,#ad9ac7);color:#563958;font-weight:bold;padding:0 1cqw 1cqw;font-size:2.9cqw}footer .sprite,footer .mapicon{width:8cqw;margin:auto}.mapicon{display:block;aspect-ratio:1;background:url(./town.webp) 22% 12%/240%;border-radius:50%;border:2px solid #ffe7a2}dialog{background:#fffdf2;border:4px solid #83afa6;box-shadow:0 0 0 2px #f8d698}.grid button{background:#e3eff7}.grid button.selected{outline:3px solid #59cada}.land{position:relative;background:url(./town.webp) center/cover;aspect-ratio:9/16;width:100%}.pin{position:absolute;transform:translate(-50%,-50%);padding:1.2cqw 2cqw;border-radius:4cqw;background:#fff6dfea;color:#704025;font-weight:bold;box-shadow:0 3px 6px #44241570;border:2px solid #e0aa5c;font-size:3.2cqw}.pin progress{width:100%;height:1.8cqw;display:block;accent-color:#248064}.townbar{position:absolute;bottom:2%;left:4%;right:4%;background:#fff9e6f5;border:2px solid #eac278;padding:2cqw;border-radius:3cqw;font-size:3.4cqw}.townbar button{float:right}.townmode #board,.townmode #orders,.townmode aside,.townmode footer{display:none}#town:empty{display:none}.townmode #town{display:block}
-.ticket i .sprite{display:block;height:auto;width:100%}.order .ticket>span{display:flex}.ticket i svg{width:100%}.land{max-height:88dvh}.cell .sprite{border-radius:8%}.detail .sprite{width:100%}main{width:min(100vw,46.3dvh,550px);min-width:min(100vw,290px);background:linear-gradient(140deg,#aaa0cb,#ece4fa 50%,#bcb2df)}.cell,.cell:nth-child(even){border-radius:4%;background:#f2edf4}.cell:nth-child(even){background:#e2d9e9}.cell.sel,.cell.sel:nth-child(even){background:#f7f2fb;box-shadow:none;z-index:1}.cell.sel:before{content:'';position:absolute;inset:-4%;border:1.25cqw solid #64ecff;border-radius:22%;clip-path:polygon(0 0,32% 0,32% 32%,68% 32%,68% 0,100% 0,100% 32%,69% 32%,69% 68%,100% 68%,100% 100%,68% 100%,68% 69%,32% 69%,32% 100%,0 100%,0 68%,31% 68%,31% 32%,0 32%);filter:drop-shadow(0 1px #428cab)}.cell sup{font-size:2.1cqw;color:#786188;background:#fff8;bottom:0}.cell.gen sup{font-size:4.8cqw;color:#4ce9ff;background:none}.cell .sprite{inset:0}.sprite.goods{background-size:700% 600%}.tick{left:auto;right:0;bottom:0;background:#6fbb49;font-weight:900}.cell:has(.tick) sup{left:0;right:auto}.cell.gen:nth-child(odd) sup{color:#ea91ff}.ticket{font-size:2.8cqw}.ticket i .sprite{position:relative}.ticket span{white-space:nowrap}aside{font-size:3cqw}footer{padding-bottom:1cqw}.land{max-height:none}#orders{height:48cqw}#board{box-shadow:inset 0 0 0 .4cqw #d8cde9,inset 0 0 2cqw white,0 1cqw 2cqw #61577f42}</style><main><header><strong>云间小铺</strong><button id="lv" onclick="show('成就')"></button><span id="money"></span><button id="energy" onclick="show('商店')"></button></header><section id="town"></section><section id="orders"></section><section id="board"></section><aside></aside><footer></footer></main><dialog><div class="row"><h2></h2><button class="soft" onclick="dlg.close()">关闭</button></div><article></article></dialog><div id="toast" role="status"></div><div id="ghost"></div><input type="file" hidden accept=".json"><script>
+.ticket i .sprite{display:block;height:auto;width:100%}.order .ticket>span{display:flex}.ticket i svg{width:100%}.land{max-height:88dvh}.cell .sprite{border-radius:8%}.detail .sprite{width:100%}main{width:min(100vw,46.3dvh,550px);min-width:min(100vw,290px);background:linear-gradient(140deg,#aaa0cb,#ece4fa 50%,#bcb2df)}.cell,.cell:nth-child(even){border-radius:4%;background:#f2edf4}.cell:nth-child(even){background:#e2d9e9}.cell.sel,.cell.sel:nth-child(even){background:#f7f2fb;box-shadow:none;z-index:1}.cell.sel:before{content:'';position:absolute;inset:-4%;border:1.25cqw solid #64ecff;border-radius:22%;clip-path:polygon(0 0,32% 0,32% 32%,68% 32%,68% 0,100% 0,100% 32%,69% 32%,69% 68%,100% 68%,100% 100%,68% 100%,68% 69%,32% 69%,32% 100%,0 100%,0 68%,31% 68%,31% 32%,0 32%);filter:drop-shadow(0 1px #428cab)}.cell sup{font-size:2.1cqw;color:#786188;background:#fff8;bottom:0}.cell.gen sup{font-size:4.8cqw;color:#4ce9ff;background:none}.cell .sprite{inset:0}.sprite.goods{background-size:700% 600%}.tick{left:auto;right:0;bottom:0;background:#6fbb49;font-weight:900}.cell:has(.tick) sup{left:0;right:auto}.cell.gen:nth-child(odd) sup{color:#ea91ff}.ticket{font-size:2.8cqw}.ticket i .sprite{position:relative}.ticket span{white-space:nowrap}aside{font-size:3cqw}footer{padding-bottom:1cqw}.land{max-height:none}#orders{height:48cqw}#board{box-shadow:inset 0 0 0 .4cqw #d8cde9,inset 0 0 2cqw white,0 1cqw 2cqw #61577f42}#profile{background:linear-gradient(#f6fff6,#c3e1d7);border:1px solid #bba17e;color:#345b55;font-size:3.1cqw;font-weight:bold;padding:.65cqw 1.5cqw;border-radius:3cqw;white-space:nowrap}header{padding-inline:1.9cqw;gap:.6cqw}header strong{font-size:4.55cqw;white-space:nowrap}header span,#energy,#lv{font-size:3cqw;padding-inline:1.45cqw}form{margin:14px 0;padding:12px;background:#f2e8db;border-radius:12px}form input{display:block;width:100%;border:1px solid #bba17e;background:white;font-size:16px;padding:10px;border-radius:8px;margin:6px 0 10px}dialog code{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;font-size:16px}summary{cursor:pointer}dialog h3{margin:10px 0 2px;color:#345b55}#authError{color:#953822}input[type=range]{accent-color:#247961;width:68%;vertical-align:middle}output{margin-left:6px}#syncState{color:#247961}</style><main><header><strong>云间小铺</strong><button id="profile" onclick="show('账号')">登录</button><button id="lv" onclick="show('成就')"></button><span id="money"></span><button id="energy" onclick="show('商店')"></button></header><section id="town"></section><section id="orders"></section><section id="board"></section><aside></aside><footer></footer></main><dialog><div class="row"><h2></h2><button class="soft" onclick="dlg.close()">关闭</button></div><article></article></dialog><div id="toast" role="status"></div><div id="ghost"></div><input type="file" hidden accept=".json"><script>
 
 const $=q=>document.querySelector(q), board=$('#board'),dlg=$('dialog'),ghost=$('#ghost'),range=n=>Array.from({length:n},(_,i)=>i)
 const goods=`孔雀苑 翠翎 双翎 三色翎 青羽扇 碧羽扇 流苏扇 金羽面具 鎏金扇 点翠钗 孔雀披风 孔雀冠 蓝孔雀 金孔雀
@@ -67,6 +67,7 @@ let sel=-1,db,timer,localOK=false,drag=null,focusGen=-1
 const level=()=>1+Math.floor(s.xp/60),day=()=>new Date().toDateString(),rand=n=>Math.floor(Math.random()*n),gens=()=>s.b.filter(x=>x!=null&&!tier(x)),reward=x=>12+2**tier(x)*4,price=x=>2**(tier(x)-1)
 function note(msg){clearTimeout(timer);$('#toast').textContent=msg;timer=setTimeout(()=>$('#toast').textContent='',2200)}
 function save(){
+if(account){changed();return}
 try{localStorage.setItem(key,JSON.stringify(s));localOK=true}catch{localOK=false}
 try{if(db){let tx=db.transaction('save','readwrite');tx.objectStore('save').put(s,key);tx.onabort=()=>{if(!localOK)note('保存失败，请导出进度')}}else if(!localOK)note('请导出进度，当前浏览器无法保存')}catch{if(!localOK)note('请导出备份')}
 }
@@ -103,7 +104,7 @@ s.b[j]=x+1+(rand(100)<s.drop+s.build[1]*3?1:0);sel=-1;render(j)
 function move(i,j){
 let a=s.b[i],b=s.b[j]
 if(a==null||i===j||j<0)return
-if(a===b&&tier(a)<13){s.b[i]=null;s.b[j]++;migrate();s.merges++;s.daily[0]++;grant(1);sel=-1;render(j)}
+if(a===b&&tier(a)<13){s.b[i]=null;s.b[j]++;migrate();sound("merge");s.merges++;s.daily[0]++;grant(1);sel=-1;render(j)}
 else{[s.b[i],s.b[j]]=[b,a];sel=-1;render()}
 }
 function tap(i){
@@ -119,13 +120,13 @@ for(let l=1;l<13;l++)for(let g of gens()){
 let x=g+l,ids=range(63).filter(i=>s.b[i]===x)
 while(ids.length>=2+s.quests.filter(q=>q===x).length){s.b[ids.pop()]=null;s.b[ids.pop()]++;n++;if(!s.seen.includes(x+1))s.seen.push(x+1)}
 }
-sel=-1;migrate();s.merges+=n;s.daily[0]+=n;note(n?'合成 '+n+' 次，已保留订单物品':'没有可合成的闲置物品');grant(n);render()
+sel=-1;migrate();if(n)sound('merge');s.merges+=n;s.daily[0]+=n;note(n?'合成 '+n+' 次，已保留订单物品':'没有可合成的闲置物品');grant(n);render()
 }
 function payout(x){return Math.round(reward(x)*s.mult*(1+s.build[0]*.05))}
 function deliver(i){migrate();
 let x=s.quests[i],j=s.b.indexOf(x)
 if(j<0){focusGen=type(x)*16;sel=-1;render();return show('订单',i)}
-let r=payout(x);s.b[j]=null;s.coins+=r;s.done++;s.wood++;s.daily[1]++;s.en=Math.min(80,s.en+s.build[3]);sel=-1;focusGen=-1
+let r=payout(x);s.b[j]=null;s.coins+=r;sound("order");s.done++;s.wood++;s.daily[1]++;s.en=Math.min(80,s.en+s.build[3]);sel=-1;focusGen=-1
 let a=gens(),next
 let choices=a.flatMap(g=>range(Math.min(12,2+Math.floor(level()/2))).map(k=>g+2+k)).filter(z=>!s.quests.includes(z));next=choices[rand(choices.length)]||a[0]+2
 s.quests[i]=next;s.people[i]=(s.people[i]+3)%6;note('工料 +1 · 铜钱 +'+r);grant(8+tier(x)+s.build[2]);render()
@@ -155,6 +156,7 @@ $('footer').innerHTML+=`<button onclick="openVillage()"><span class="mapicon"></
 const btn=(label,fn,ok=true)=>`<button class="${ok?'act':'soft'}" ${fn?`onclick="${fn}"`:'disabled'}>${label}</button>`,row=(x,label,b='')=>`<div class="row">${art(x)}<div>${label}</div>${b}</div>`,ach=()=>[['初来乍到',s.done,1],['手艺渐精',s.merges,30],['宾客如云',s.done,25],['百货齐备',gens().length,12],['收藏名家',s.seen.length,100],['巧夺天工',s.merges,1000]]
 function show(m,i=0){
 migrate();let h='',a=gens()
+if(m==='账号')h=cloudPanel()
 if(m==='修建'){let n=s.build[i],can=s.coins>=30*(n+1)&&s.wood>=n+1;h=row([5,19,160,51][i],sites[i]+' · '+n*20+'%')+'<p>'+benefits[i]+'</p>'+(n===5?'已全部建成':row(null,'工料 '+s.wood+'/'+(n+1)+' · 铜钱 '+s.coins+'/'+30*(n+1),btn(can?'修建':'材料不足',can?'buildSite('+i+')':'',can)))}
 if(m==='日常'){let ok=s.daily[0]>=12&&s.daily[1]>=3;h=row(2,'合成 '+s.daily[0]+'/12')+row(35,'交单 '+s.daily[1]+'/3')+row(18,'工料 +3，铜钱 +80',s.daily[2]?'已领取':btn(ok?'领取':'进行中',ok?'dailyReward()':'',ok))}
 if(m==='物品')h=row(i,nameOf(i)+' · '+tier(i)+'级','库存 '+s.bag.filter(v=>v===i).length)+route(type(i))
@@ -167,7 +169,7 @@ if(m==='商店')h=`仅使用游戏内铜钱 · 余额 ◉ ${s.coins}　体力 ${
 if(m==='图鉴')h=`<p>已发现 ${s.seen.length} / 156 · 点作坊查看路线</p><div class="grid">${goods.map(([label],j)=>`<button onclick="show('图鉴',${j})" style="${j===i?'background:#b3d7c3':''}">${label}</button>`).join('')}</div>`+route(i)
 if(m==='签到')h=row(164,'每天领取 60 铜钱和 20 体力',s.day===day()?'已领':btn('领取','claim(-1)'))
 if(m==='成就')h=`<p>店铺等级 ${level()} · 经验 ${s.xp%60}/60</p>`+ach().map(([label,n,t],j)=>row(38,label+`<small>${n} / ${t}</small>`,s.claims.includes(j)?'已领':btn('领 80',n>=t?`claim(${j})`:'',n>=t))).join('')
-if(m==='设置')h=`<p>点闪电作坊生产，拖到同款上升级，拖到其他格可交换。点上方顾客查看配方或交货。每分钟恢复 1 点体力，离线也有效。</p>`+row(null,'无限体力',btn(s.free?'已开':'已关','s.free=!s.free;refresh()',s.free))+row(null,'订单铜钱倍率',btn(s.mult+' 倍','s.mult=cycle([1,2,5,10],s.mult);refresh()'))+row(null,'直接产出二级物品概率',btn(s.drop+' %','s.drop=cycle([0,12,40,80],s.drop);refresh()'))+row(null,'自由补给',btn('+1000 铜钱','s.coins+=1000;refresh()'))+`<p>${db||localOK?'开发版进度仅保存在本浏览器。':'浏览器无法保存，请及时备份。'}换设备或清理数据前请导出存档。</p>`+btn('导出存档','backup()')+' '+btn('导入存档',`document.querySelector('input').click()`,false)
+if(m==='设置')h=btn(account?'我的账号 · '+statusText:'登录 / 建立云存档',`show('账号')`)+audioPanel()+`<p>点闪电作坊生产，拖到同款上升级，拖到其他格可交换。点上方顾客查看配方或交货。每分钟恢复 1 点体力，离线也有效。</p>`+row(null,'无限体力',btn(s.free?'已开':'已关','s.free=!s.free;refresh()',s.free))+row(null,'订单铜钱倍率',btn(s.mult+' 倍','s.mult=cycle([1,2,5,10],s.mult);refresh()'))+row(null,'直接产出二级物品概率',btn(s.drop+' %','s.drop=cycle([0,12,40,80],s.drop);refresh()'))+row(null,'自由补给',btn('+1000 铜钱','s.coins+=1000;refresh()'))+`<p>${account?'已登录 · '+statusText:db||localOK?'游客进度只在本浏览器保存，登录可开启云存档。':'浏览器无法保存，请及时备份。'}换设备或清理数据前请导出存档。</p>`+btn('导出存档','backup()')+' '+btn('导入存档',`document.querySelector('input[type=file]').click()`,false)
 $('h2').textContent=m;$('article').innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
 function cycle(a,x){return a[(a.indexOf(x)+1)%a.length]}
@@ -189,17 +191,215 @@ render();show(i<0?'签到':'成就')
 function backup(){
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='云间小铺-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
-$('input').onchange=async ev=>{
+$('input[type=file]').onchange=async ev=>{
 let file=ev.target.files[0];ev.target.value='';if(!file)return
 try{if(file.size>100000)throw Error();let o=JSON.parse(await file.text());if(!valid(o))throw Error()
 if(confirm(`用 ${1+Math.floor(o.xp/60)} 级存档替换当前进度？`)){s=o;sel=focusGen=-1;recover();render();dlg.close();note('存档已恢复')}}catch{alert('仅支持本版存档，当前进度已保留')}
 }
+const read=(k,f=null)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+const prefs=read('yun.audio.1',{music:true,effects:true,bgm:36,fx:56})
+let ctx,musicBus,fxBus,echo,nextBeat=0,step=0,clock
+function adjust(){
+ if(!ctx)return
+ musicBus.gain.setTargetAtTime(prefs.music?prefs.bgm*.003:0,ctx.currentTime,.03)
+ fxBus.gain.setTargetAtTime(prefs.effects?prefs.fx*.004:0,ctx.currentTime,.015)
+}
+function playNote(note,start,length,amp,bus,flute=false){
+ if(!ctx||!bus)return
+ let hz=440*2**((note-69)/12),env=ctx.createGain()
+ env.gain.setValueAtTime(.0001,start)
+ env.gain.exponentialRampToValueAtTime(amp,start+(flute?.15:.008))
+ if(flute)env.gain.setValueAtTime(amp*.7,start+length*.68)
+ env.gain.exponentialRampToValueAtTime(.0001,start+length)
+ env.connect(bus)
+ if(bus===musicBus)env.connect(echo)
+ for(let [multiple,gain] of (flute?[[1,1],[2,.09]]:[[1,1],[2,.32],[3,.14],[5,.045]])){
+ let osc=ctx.createOscillator(),g=ctx.createGain()
+ osc.frequency.value=hz*multiple;g.gain.value=gain
+ if(flute){osc.detune.setValueAtTime(-22,start);osc.detune.linearRampToValueAtTime(0,start+.13)
+ for(let i=1;i<length*10;i++)osc.detune.linearRampToValueAtTime((i%2?6:-6),start+i*.1)}
+ else{osc.detune.setValueAtTime(10,start);osc.detune.linearRampToValueAtTime(0,start+.065)}
+ osc.connect(g);g.connect(env);osc.start(start);osc.stop(start+length+.01)
+ }
+}
+const melody=[[69,74,76,78,76,74,69,0],[71,74,76,0,74,71,69,0],[66,69,71,74,76,74,71,69],[66,64,62,0,0,69,71,0],[74,76,78,81,0,78,76,74],[71,74,78,76,74,0,69,0],[66,69,71,0,74,71,69,64],[62,0,0,0,0,0,0,0]]
+function score(){
+ if(!ctx||ctx.state!=='running'||!prefs.music||document.hidden)return
+ if(nextBeat<ctx.currentTime)nextBeat=ctx.currentTime+.05
+ while(nextBeat<ctx.currentTime+.24){
+ let bar=Math.floor(step/8)%8,k=step%8,base=[50,47,43,50,54,47,45,50][bar],m=melody[bar][k]
+ if(k%2===0)playNote(base+[0,7,12,7][k/2],nextBeat,2.7,.36,musicBus)
+ if(m)playNote(m,nextBeat,1.8,.39,musicBus)
+ if(step%128>=64&&k===0)playNote([78,76,74,69,81,78,76,74][bar],nextBeat,2.45,.15,musicBus,true)
+ nextBeat+=.405;step++
+ }
+}
+function wake(){
+ try{
+ if(!ctx){
+ ctx=new (window.AudioContext||window.webkitAudioContext)()
+ musicBus=ctx.createGain();fxBus=ctx.createGain();echo=ctx.createDelay()
+ let feedback=ctx.createGain();feedback.gain.value=.21;echo.delayTime.value=.405
+ echo.connect(feedback);feedback.connect(echo);feedback.connect(musicBus)
+ musicBus.connect(ctx.destination);fxBus.connect(ctx.destination);adjust();clock=setInterval(score,85)
+ }
+ if(ctx.state==='suspended')ctx.resume().then(score).catch(()=>{})
+ score()
+ }catch{}
+}
+function sound(kind){
+ if(!ctx||!prefs.effects)return
+ let tones=kind==='merge'?[74,78,81]:kind==='order'?[74,78,81,86]:[82]
+ tones.forEach((n,i)=>playNote(n,ctx.currentTime+.005+i*.073,tones.length===1?.1:.56,tones.length===1?.105:.19,fxBus))
+}
+document.addEventListener('pointerdown',e=>{wake();if(e.target.closest('button'))sound('tap')},true)
+document.addEventListener('keydown',e=>{wake();if(e.key==='Enter'||e.key===' ')sound('tap')},true)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){ctx?.suspend().catch(()=>{});flush(true)}else{if(ctx)wake();if(account&&!boot)sync()}})
+function audioPanel(){
+ return `<h3>听雨 · 声音设置</h3>`+[['music','bgm','古风轻音乐'],['effects','fx','点击与合成音效']].map(([flag,vol,title])=>`<div class="row"><div>${title}<br><input aria-label="${title}音量" type="range" min="0" max="100" value="${prefs[vol]}" oninput="prefs.${vol}=+this.value;this.nextElementSibling.textContent=this.value+'%';adjust();write('yun.audio.1',prefs)" onchange="sound('merge')"><output>${prefs[vol]}%</output></div>${btn(prefs[flag]?'已开启':'已关闭',`prefs.${flag}=!prefs.${flag};write('yun.audio.1',prefs);adjust();score();sound('merge');show('设置')`,prefs[flag])}</div>`).join('')
+}
+const endpoint='https://save-ga.bzzp.de/',sessionKey='yun.session.1',cacheKey=a=>'yun.profile.'+a.code.slice(0,20)
+let lastSaved="",account=null,statusText='',delay,locked=false,pending=false,cloudConflict=null,writing=false,boot=true,originalGuest
+function badge(t){
+ statusText=t
+ $('#profile').textContent=account?(t||'账号'):'登录'
+ $('#profile').title=account?account.nickname+' · '+t:'创建账号或登录'
+ if($('#syncState'))$('#syncState').textContent=t
+}
+function persist(){
+ if(!account)return
+ localOK=write(cacheKey(account),{nickname:account.nickname,rev:account.rev,updated:account.updated,dirty:pending,state:s})
+}
+function changed(){
+ if(!account||boot)return
+ let snapshot=JSON.stringify(s)
+ if(snapshot===lastSaved)return
+ lastSaved=snapshot
+ pending=true;persist()
+ if(cloudConflict)return
+ badge(localOK?'待同步':'待上传');clearTimeout(delay);delay=setTimeout(()=>flush(),750)
+}
+async function api(code,action,args={},keepalive=false){
+ let c=new AbortController(),stop=setTimeout(()=>c.abort(),12000)
+ try{
+ const response=await fetch(endpoint,{method:'POST',headers:{'Authorization':'Bearer '+code,'Content-Type':'application/json'},body:JSON.stringify({action,...args}),cache:'no-store',credentials:'omit',signal:c.signal,keepalive})
+ if(!response.ok)throw Error(String(response.status))
+ return await response.json()
+ }finally{clearTimeout(stop)}
+}
+function usable(r){return r&&valid(r.state)&&nat(r.rev)&&r.rev>0&&nat(r.updated)&&typeof r.nickname==='string'&&/^[\u4e00-\u9fffA-Za-z0-9_-]{1,14}$/.test(r.nickname)}
+function applyCloud(a,r){
+ if(!usable(r))throw Error('corrupt')
+ account=a;Object.assign(a,{nickname:r.nickname,rev:r.rev,updated:r.updated})
+ pending=false;cloudConflict=null;boot=true;s=r.state;sel=focusGen=-1;drag=null;ghost.innerHTML=''
+ recover();leaveTown();boot=false;lastSaved=JSON.stringify(s);persist();badge('已同步')
+}
+async function sync(){
+ let a=account
+ if(!a||writing||locked||cloudConflict)return
+ if(pending)return flush()
+ writing=true;badge('同步中')
+ try{
+ const data=await api(a.code,'load')
+ if(account!==a)return
+ if(!usable(data))throw Error()
+ if(data.rev!==a.rev){
+ if(pending||drag||dlg.open){cloudConflict=data;badge('请核对')}
+ else applyCloud(a,data)
+ }else badge(pending?'待同步':'已同步')
+ }catch{if(account===a)badge('离线')}
+ finally{writing=false;if(pending&&!cloudConflict)flush()}
+}
+async function flush(keep=false){
+ let a=account
+ if(!a||writing||locked||!pending||cloudConflict)return
+ writing=true;badge('同步中')
+ let sent=JSON.stringify(s)
+ try{
+ let res=await api(a.code,'save',{rev:a.rev,state:s},keep)
+ if(account!==a)return
+ a.rev=res.rev;a.updated=res.updated;pending=sent!==JSON.stringify(s);persist()
+ badge(pending?'待同步':'已同步')
+ if(pending)delay=setTimeout(()=>flush(),300)
+ }catch(e){
+ if(e.message==='409'){
+ try{
+ const remote=await api(a.code,'load')
+ if(!usable(remote))throw Error()
+ if(JSON.stringify(remote.state)===sent){a.rev=remote.rev;a.updated=remote.updated;pending=sent!==JSON.stringify(s);persist();badge(pending?'待同步':'已同步')}
+ else{cloudConflict=remote;badge('请核对');note('另一台设备有新进度，请点顶部账号核对')}
+ }catch{badge('待重试')}
+ }else badge(localOK?'待重试':'未保存')
+ }finally{writing=false}
+}
+function cloudPanel(){
+ let a=account
+ if(!a)return `<p>新建账号会把当前游客进度保存到云端。已有账号请使用专属存档码登录。</p>
+ <form onsubmit="sign(event,true)"><label>掌柜昵称<input required maxlength="14" id="nickname" placeholder="1–14 位汉字、字母、数字或 _ -" autocomplete="off"></label><button class="act">创建账号并保存</button></form>
+ <form onsubmit="sign(event,false)"><label>已有账号<input id="accessCode" required type="password" autocomplete="off" placeholder="粘贴专属存档码"></label><button class="soft">登录并读取云存档</button></form><small>本设备会保持登录。存档码是唯一登录凭证，请妥善保管，丢失后无法通过昵称找回。</small><div id="authError" role="status"></div>`
+ let code=a.code.match(/.{8}/g).join('-')
+ return `<div class="row"><div>${a.nickname} · Lv.${level()}<small>上次上传 ${new Date(a.updated).toLocaleString()}</small></div><b id="syncState">${statusText}</b></div>`+
+ (cloudConflict?`<p>发现不同进度，请选保留哪一份。建议先导出本地备份。</p>${row(null,'本机 · '+s.done+' 单 · '+s.coins+' 铜钱',btn('保留本机','resolveSave(true)'))}${row(null,'云端 · '+cloudConflict.state.done+' 单 · '+cloudConflict.state.coins+' 铜钱',btn('读取云端','resolveSave(false)'))}`:btn('立即同步','manualSync()'))+
+ ` <button class="soft" onclick="backup()">导出备份</button><p>换设备登录请使用专属存档码。请先复制保存，不要发给别人。</p><details><summary>查看专属存档码</summary><code>${code}</code></details><div class="row">${btn('复制存档码','copyCode()')}${btn('退出账号','logout()',false)}</div><small id="authError"></small>`
+}
+async function copyCode(){
+ try{await navigator.clipboard.writeText(account.code.match(/.{8}/g).join('-'));$('#authError').textContent='已复制，请保存到安全的位置。'}catch{$('details').open=true;$('#authError').textContent='请长按存档码复制。'}
+}
+async function sign(e,create){
+ e.preventDefault();if(locked||account)return
+ let code=create?Array.from(crypto.getRandomValues(new Uint8Array(24)),v=>v.toString(16).padStart(2,'0')).join(''):$('#accessCode').value.replace(/[-\s]/g,'').toLowerCase()
+ let nickname=$('#nickname').value.trim(),err=$('#authError')
+ if(create&&!/^[\u4e00-\u9fffA-Za-z0-9_-]{1,14}$/.test(nickname)){err.textContent='请检查昵称格式';return}
+ if(!/^[a-f0-9]{48}$/.test(code)){err.textContent='存档码应有 48 位，请完整粘贴';return}
+ err.textContent='正在连接云端…';locked=true
+ dlg.oncancel=ev=>ev.preventDefault();$('dialog .soft').disabled=true
+ let snap=JSON.parse(JSON.stringify(s))
+ try{
+ let r=await api(code,create?'create':'load',create?{nickname,state:snap}:{})
+ if(create)r={...r,nickname,state:snap}
+ if(!usable(r))throw Error('data')
+ originalGuest=JSON.parse(JSON.stringify(s));applyCloud({code},r)
+ let ok=write(sessionKey,code)
+ show('账号');$('#authError').textContent=!ok?'浏览器无法保持登录，请务必复制存档码。':create?'账号已建立，当前进度已上传。请立即复制存档码。':'登录成功'
+ }catch(e){err.textContent=e.message==='404'?'未找到账号，请检查存档码':'连接失败，请稍后重试，原进度保留。'}
+ finally{locked=false;dlg.oncancel=null;$('dialog .soft').disabled=false}
+}
+async function manualSync(){await sync();if(dlg.open&&$('h2').textContent==='账号')show('账号')}
+function resolveSave(useLocal){
+ if(!cloudConflict||writing)return
+ if(!confirm(useLocal?'用本机进度替换云端进度？':'放弃本机未同步的进度，读取云端？'))return
+ if(useLocal){account.rev=cloudConflict.rev;cloudConflict=null;pending=true;persist();flush()}
+ else applyCloud(account,cloudConflict)
+ show('账号')
+}
+async function logout(){
+ if(writing)return $('#authError').textContent='请等同步结束再退出'
+ if(pending||cloudConflict)return $('#authError').textContent='请先同步或解决冲突，再退出。'
+ if(!confirm('已保存存档码吗？退出后需凭码登录。'))return
+ try{localStorage.removeItem(sessionKey);localStorage.removeItem(cacheKey(account))}catch{}
+ account=null;pending=false;cloudConflict=null;s=originalGuest;sel=focusGen=-1;recover();leaveTown();badge('');dlg.close()
+}
+function restoreAccount(){
+ originalGuest=JSON.parse(JSON.stringify(s))
+ let code=read(sessionKey)
+ if(typeof code==='string'&&/^[0-9a-f]{48}$/.test(code)){
+ let cache=read(cacheKey({code}))
+ if(usable(cache)){account={code,nickname:cache.nickname,rev:cache.rev,updated:cache.updated};s=cache.state;pending=!!cache.dirty}
+ else api(code,'load').then(r=>{if(!account&&!dlg.open&&usable(r))applyCloud({code},r)}).catch(()=>note('请联网后重新登录'))
+ }
+ badge(account?'同步中':'')
+}
+window.addEventListener('online',()=>sync())
+window.addEventListener('pagehide',()=>flush(true))
+window.addEventListener('storage',e=>{if(e.key===sessionKey&&read(sessionKey)!==(account?.code||null))location.reload()})
+setInterval(()=>{if(account&&pending&&!document.hidden)flush()},15000)
 async function init(){
 let local,remote
 try{local=JSON.parse(localStorage.getItem(key))}catch{}
 try{remote=await Promise.race([new Promise((resolve,reject)=>{let r=indexedDB.open(key,1);r.onupgradeneeded=()=>r.result.createObjectStore('save');r.onerror=reject;r.onsuccess=()=>{db=r.result;let q=db.transaction('save').objectStore('save').get(key);q.onsuccess=()=>resolve(q.result);q.onerror=reject}}),new Promise(r=>setTimeout(r,2000))])}catch{}
 if(valid(local))s=local;else if(valid(remote))s=remote
-recover();render();setInterval(()=>{let n=s.en;recover();if(n!==s.en){stats();save()}},5000)
+restoreAccount();recover();render();boot=false;lastSaved=JSON.stringify(s);if(account)sync();setInterval(()=>{let n=s.en;recover();if(n!==s.en){stats();if(!account)save()}},5000)
 }
 init()
 if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
