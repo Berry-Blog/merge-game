@@ -13,7 +13,23 @@ aside{background:#fffcf0;border:1px solid #daa862;border-radius:3cqw;margin:1.5c
 .cell.pop{z-index:4;overflow:visible}.cell.pop .sprite{animation:bounceIn .4s}
 @keyframes bounceIn{0%{transform:scale(.38) rotate(-18deg)}60%{transform:scale(1.28)}80%{transform:scale(.9)}}
 @media(prefers-reduced-motion:reduce){.cell.pop .sprite,.cell.pop:after{animation:none}.cell.pop:after{display:none}}
-</style><main><header><strong>云间小铺</strong><button id="profile" onclick="show('账号')">登录</button><button id="lv" onclick="show('成就')"></button><span id="money"></span><button id="energy" onclick="show('商店')"></button></header><section id="town"></section><section id="orders"></section><section id="flowers"></section><section id="board"></section><aside></aside><footer></footer></main><dialog><div class="row"><h2></h2><button class="soft" onclick="dlg.close()">关闭</button></div><article></article></dialog><div id="toast" role="status"></div><div id="ghost"></div><input type="file" hidden accept=".json"><script>
+#orders{gap:1.2cqw;padding:0 2.5cqw 1cqw}
+.wish{position:relative;flex:1;min-width:0;padding-bottom:5cqw}
+.recipe{width:100%;display:block;background:linear-gradient(#fffce9,#f8d6a2);border:.45cqw solid #b58251;border-radius:3cqw;box-shadow:0 .6cqw 1cqw #47273a55;padding:.45cqw}
+.recipe .sprite{width:100%}
+.bud{position:absolute;bottom:-1cqw;left:0;width:100%;font:7cqw/1.15 serif;background:linear-gradient(to top,#e83469 var(--fill),#fff1db var(--fill));background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px #74324b);padding:0}
+.bud i{position:absolute;right:0;top:1cqw;font:bold 4cqw/5cqw sans-serif;border-radius:100%;background:#328055;color:white;width:5cqw}
+#flowers{position:relative;justify-content:center;height:8cqw}
+#flowers button:first-child{display:flex;background:none;color:#d4bfc3;letter-spacing:1.6cqw;font:5cqw/1 serif;letter-spacing:1.6cqw;padding:0}
+#flowers #gift{display:block;position:absolute;right:2%;font:7cqw/1 sans-serif;padding:0;background:none}
+.parcel{display:block;font-size:8cqw}
+aside>button[title]{font-size:6cqw}
+.cell.pop .sprite{animation:soften .22s ease-out}.cell.pop:after{display:none}
+@keyframes soften{0%{transform:scale(.96)}55%{transform:scale(1.06)}}
+@keyframes dip{50%{transform:translateY(-.85cqw)}}
+@media(prefers-reduced-motion:no-preference){.nod{animation:dip .32s ease-in-out}#gift{animation:dip 1.3s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){.cell.pop .sprite{animation:none}}
+</style><main><header><strong title="云间小铺">☁</strong><button id="profile" onclick="show('账号')" title="登录">👤</button><button id="lv" title="成就" onclick="show('成就')"></button><span id="money"></span><button id="energy" aria-label="体力与商店" onclick="show('商店')"></button></header><section id="town"></section><section id="orders"></section><section id="flowers"></section><section id="board"></section><aside></aside><footer></footer></main><dialog><div class="row"><h2></h2><button class="soft" onclick="dlg.close()">关闭</button></div><article></article></dialog><div id="toast" role="status"></div><div id="ghost"></div><input type="file" hidden accept=".json"><script>
 
 const $=q=>document.querySelector(q), board=$('#board'),dlg=$('dialog'),ghost=$('#ghost'),range=n=>Array.from({length:n},(_,i)=>i)
 const goods=`孔雀苑 翠翎 双翎 三色翎 青羽扇 碧羽扇 流苏扇 金羽面具 鎏金扇 点翠钗 孔雀披风 孔雀冠 蓝孔雀 金孔雀
@@ -36,7 +52,27 @@ function art(x){
  return `<span class="sprite goods" style="background-image:url(./goods${sheet}.webp);--x:${idx%7*100/6}%;--y:${Math.floor(idx/7)*20}%"></span>`
 }
 const sites=['听雨茶楼','海棠亭','流光灯市','溪边磨坊'],benefits=['每级增加 5% 订单收入','每级增加 3% 二级产物概率','每级增加 1 点交单经验','每级增加 1 点交单体力']
-let pageOffset=0
+function vacant(reverse=false){
+ let ids=range(63);if(reverse)ids.reverse()
+ return ids.find(i=>s.b[i]===null&&!s.parcels.includes(i))??-1
+}
+function placeGift(){
+ if(!s.boxes)return
+ let j=vacant()
+ if(j<0)return note('请先腾出一个格子')
+ let a=$('#gift').getBoundingClientRect()
+ s.boxes--;s.parcels.push(j);sel=-1;render()
+ let b=board.children[j],r=b.getBoundingClientRect()
+ if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)b.firstElementChild.animate?.([{transform:'translate('+(a.left-r.left)+'px,'+(a.top-r.top)+'px) scale(.75)'},{transform:'none'}],{duration:320,easing:'ease-out'})
+}
+function orderHint(i){focusGen=type(orders()[i])*16;sel=-1;render();show('订单',i)}
+function pulseOrders(types){
+ orders().forEach((x,i)=>{if(types.has(type(x)))$('#orders').children?.[i]?.querySelector('.bud').classList.add('nod')})
+}
+function flowerFill(x){
+ let best=Math.max(0,...s.b.filter(y=>ordinary(y)&&type(y)===type(x)&&tier(y)<=tier(x)).map(tier))
+ return Math.round(100*best/tier(x))
+}
 const orders=()=>s.quests.concat(s.extra)
 function nextOrder(){
  let pool=gens().flatMap(g=>range(Math.min(12,2+Math.floor(level()/2))).map(k=>g+2+k))
@@ -44,6 +80,8 @@ function nextOrder(){
  return fresh.length?fresh[rand(fresh.length)]:pool[rand(pool.length)]
 }
 function festival(){
+ if(!Array.isArray(s.parcels))s.parcels=[]
+ s.parcels=[...new Set(s.parcels.filter(i=>nat(i)&&s.b[i]===null))]
  for(let k of ['parts','copies','ranks','prizes'])if(!arr(s[k],nat)||s[k].length!==12)s[k]=Array(12).fill(0)
  for(let k of ['boxes','stages','flowers'])if(!nat(s[k]))s[k]=0
  s.flowers%=10
@@ -58,7 +96,7 @@ function bloom(){
  s.stages++;s.flowers=0;s.boxes+=4
  let t=range(12).find(k=>!s.b.includes(k*16)&&!s.copies[k])
  if(t===undefined)t=(s.stages-1)%12
- let g=t*16,j=s.b.indexOf(null),direct=j>=0&&!s.b.includes(g)
+ let g=t*16,j=vacant(),direct=j>=0&&!s.b.includes(g)
  if(direct)s.b[j]=g
  else s.copies[t]++
  let k=type(gens()[rand(gens().length)])
@@ -68,7 +106,7 @@ function bloom(){
 function workshop(msg=''){
  let h='<p>第 '+(s.stages+1)+' 期 · 已集 '+s.flowers+' / 10 朵花。每单一朵，集满送母体、两件物品和四个礼盒。</p>'
  if(msg)h+='<p style="color:#ac394c;font-weight:bold">'+msg+'</p>'
- h+=row(null,'花礼盒 ×'+s.boxes,btn('拆礼盒',s.boxes?'unboxGift()':''))
+ h+='<p>待领礼盒 ×'+s.boxes+' · 点击主界面礼盒放入棋盘，再点一下拆开。</p>'
  h+='<p>礼盒可开出铜钱或母体碎片。集齐三片拼成同款母体，再与棋盘上的母体合并升级。每级额外增加 8% 二级产物概率，上限 95%。</p>'
  for(let k of range(12))if(s.prizes[k])h+=row(k*16+3,nameOf(k*16+3)+' ×'+s.prizes[k],btn('领取','forge('+k+',2)'))
  for(let k of range(12).sort((a,b)=>(s.copies[b]+Math.floor(s.parts[b]/3))-(s.copies[a]+Math.floor(s.parts[a]/3)))){
@@ -78,17 +116,18 @@ function workshop(msg=''){
  }
  $('h2').textContent='花礼工坊';$('article').innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
-function unboxGift(){
- if(!s.boxes)return
- s.boxes--
+function unboxGift(i){
+ let n=s.parcels.indexOf(i)
+ if(n<0)return
+ s.parcels.splice(n,1)
  let msg
  if(rand(4)===0){let n=30+rand(5)*10;s.coins+=n;msg='获得铜钱 ×'+n}
  else{let a=gens(),g=a.find(x=>s.parts[type(x)]%3)??a[rand(a.length)]
  s.parts[type(g)]++;msg='获得 '+nameOf(g)+' 碎片 ×1'}
- render();sound('order');workshop(msg)
+ render();sound('order');note(msg)
 }
 function forge(k,mode){
- let g=k*16,j=s.b.indexOf(null),msg
+ let g=k*16,j=vacant(),msg
  if(mode===0&&s.parts[k]>=3){s.parts[k]-=3;s.copies[k]++;msg='拼成了 '+nameOf(g)}
  else if(mode===1&&s.copies[k]&&s.b.includes(g)){s.copies[k]--;s.ranks[k]++;msg=nameOf(g)+' 已升至 '+(1+s.ranks[k])+' 级'}
  else{
@@ -100,10 +139,11 @@ function forge(k,mode){
  sound('merge');render();workshop(msg)
 }
 function fly(i,j,merge=false){
- let a=board.children?.[i],b=board.children?.[j]
- if(!a||!b||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
- let x=a.offsetLeft-b.offsetLeft,y=a.offsetTop-b.offsetTop
- b.querySelector('.sprite')?.animate?.([{transform:'translate('+x+'px,'+y+'px) scale(.4) rotate(-22deg)'},{transform:'translate('+x*.42+'px,'+(y*.42-25)+'px) scale(.92)'},{transform:'scale(1.3)',offset:.78},{transform:'scale(1)'}],{duration:merge?320:430,easing:'ease-out'})
+ let b=board.children?.[j]
+ if(!b||merge||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+ let a=board.children[i]
+ let dx=a.offsetLeft-b.offsetLeft,dy=a.offsetTop-b.offsetTop,d=Math.max(1,Math.hypot(dx,dy)/9)
+ b.querySelector('.sprite')?.animate?.([{transform:'translate('+dx/d+'px,'+dy/d+'px) scale(.94)',opacity:.75},{transform:'none',opacity:1}],{duration:210,easing:'ease-out'})
 }
 
 function migrate(){festival()
@@ -157,38 +197,39 @@ else if(n>0){s.en=Math.min(80,s.en+n);s.time+=60000*n}
 function stats(){
 $('#money').textContent='◉ '+s.coins.toLocaleString()
 $('#energy').textContent='ϟ '+(s.free?'∞':s.en+'/80');$('#energy').title=s.free?'无限体力':s.en===80?'体力已满':'每分钟恢复一点体力'
-$('#lv').textContent='Lv.'+level()
+$('#lv').textContent='★ '+level()
 }
 function render(pop=-1){migrate();
 stats()
 s.seen=[...new Set(s.seen.concat(s.b.filter(ordinary)))]
-let all=orders(),other=all.slice(3-pageOffset,6-pageOffset).some(x=>s.b.includes(x))
-$('#flowers').innerHTML=`<button onclick="pageOffset=3-pageOffset;render()">${pageOffset?'‹ 前院':'后院 ›'}${other?' ✓':''}</button><button aria-label="花期进度" onclick="workshop()"><strong>${'✿'.repeat(s.flowers)}</strong>${'✿'.repeat(10-s.flowers)}</button><button onclick="workshop()">花礼${s.boxes||s.prizes.some(Boolean)||s.copies.some(Boolean)||s.parts.some(n=>n>=3)?' ●':''}</button>`
-$('#orders').innerHTML=all.slice(pageOffset,pageOffset+3).map((x,i)=>{
-i+=pageOffset
-let ok=s.b.includes(x)
-return `<button class="order ${ok?'ready':''}" onclick="deliver(${i})"><span class="ticket"><span><i>${art(x)}</i>${nameOf(x)}</span><b>${ok?'交付 ✿':'查看配方'}</b></span></button>`}).join('')
+let all=orders()
+$('#flowers').innerHTML=`<button title="花礼工坊" onclick="workshop()"><strong>${'✿'.repeat(s.flowers)}</strong>${'✿'.repeat(10-s.flowers)}</button>`
+$('#orders').innerHTML=all.map((x,i)=>{
+ let ready=s.b.includes(x)
+ return `<div class="wish"><button class="recipe" aria-label="${nameOf(x)} · 查看配方" title="${nameOf(x)} · 查看配方" onclick="orderHint(${i})">${art(x)}</button><button class="bud" aria-label="${ready?'交付':'查看配方'}${nameOf(x)}" style="--fill:${flowerFill(x)}%" title="${ready?'交付':'查看配方'}" onclick="${ready?'deliver':'orderHint'}(${i})">✿${ready?'<i>✓</i>':''}</button></div>`
+}).join('')
 let v=s.b[sel]
-board.innerHTML=s.b.map((x,i)=>`<button data-i="${i}" aria-label="${x==null?'空格':nameOf(x)}" class="cell ${x!=null&&!tier(x)?'gen':''} ${sel===i?'sel':x!=null&&(v===x||focusGen===x)?'pair':''} ${pop===i?'pop':''}">${x==null?'':art(x)+(tier(x)?'':'<sup>ϟ</sup>')+(all.includes(x)?'<b class="tick">✓</b>':'')}</button>`).join('')
-$('aside').innerHTML=v==null?`<div><b>${s.merges?'云间集 · 已交付 '+s.done+' 单 · 工料 '+s.wood:'将两枚翠翎合成双翎'}</b><small>点闪电作坊出货 · 拖动同款合成</small></div><button class="soft" onclick="auto()">一键合成</button>`:`<button class="detail" onclick="show(\'物品\',${v})">${art(v)}</button><div><b>${nameOf(v)} · ${tier(v)}级</b><small>${tier(v)<13?'再合一次得'+nameOf(v+1):'已到最高级'} · ${goods[type(v)][0]}</small></div><button class="soft" onclick="stash()">入库</button><button class="act" onclick="sell()">卖 ${price(v)}</button>`
+board.innerHTML=s.b.map((x,i)=>s.parcels.includes(i)?`<button class="cell" data-i="${i}" title="拆礼盒"><span class="parcel">🎁</span></button>`:`<button data-i="${i}" aria-label="${x==null?'空格':nameOf(x)}" class="cell ${x!=null&&!tier(x)?'gen':''} ${sel===i?'sel':x!=null&&(v===x||focusGen===x)?'pair':''} ${pop===i?'pop':''}">${x==null?'':art(x)+(tier(x)?'':'<sup>ϟ</sup>')+(all.includes(x)?'<b class="tick">✓</b>':'')}</button>`).join('')
+$('aside').innerHTML=v==null?`<button title="花礼工坊" onclick="workshop()">🌸${s.prizes.some(Boolean)||s.copies.some(Boolean)||s.parts.some(n=>n>=3)?'•':''}</button><button class="soft" onclick="auto()">一键合成</button>`:`<button class="detail" onclick="show(\'物品\',${v})">${art(v)}</button><div><b>${nameOf(v)} · ${tier(v)}级</b><small>${tier(v)<13?'再合一次得'+nameOf(v+1):'已到最高级'} · ${goods[type(v)][0]}</small></div><button class="soft" onclick="stash()">入库</button><button class="act" onclick="sell()">卖 ${price(v)}</button>`
+if(s.boxes)$('#flowers').innerHTML+='<button id="gift" title="放入棋盘" onclick="placeGift()">🎁</button>'
 save()
 }
 function grant(n){let old=level();s.xp+=n;if(level()>old){s.en=80;s.coins+=50;note('升至 '+level()+' 级 · 体力回满，铜钱 +50')}}
 function spawn(x){migrate();
-let j=s.b.lastIndexOf(null)
+let j=vacant(true)
 if(j<0)return note('棋盘已满，请合成、入库或出售')
 recover()
 if(!s.free&&!s.en)return show('商店')
 if(!s.free)s.en--
 s.b[j]=x+1+(rand(100)<Math.min(95,s.drop+s.build[1]*3+s.ranks[type(x)]*8)?1:0);sel=-1;render(j);fly(s.b.indexOf(x),j)
 }
-function move(i,j){
+function move(i,j){if(s.parcels.includes(j))return
 let a=s.b[i],b=s.b[j]
 if(a==null||i===j||j<0)return
-if(a===b&&tier(a)<13){s.b[i]=null;s.b[j]++;migrate();sound("merge");s.merges++;s.daily[0]++;grant(1);sel=-1;render(j);fly(i,j,true)}
+if(a===b&&tier(a)<13){s.b[i]=null;s.b[j]++;migrate();sound("merge");s.merges++;s.daily[0]++;grant(1);sel=-1;render(j);fly(i,j,true);pulseOrders(new Set([type(a)]))}
 else{[s.b[i],s.b[j]]=[b,a];sel=-1;render()}
 }
-function tap(i){
+function tap(i){if(s.parcels.includes(i))return unboxGift(i)
 focusGen=-1
 let x=s.b[i]
 if(x!=null&&!tier(x))return spawn(x)
@@ -201,7 +242,7 @@ for(let l=1;l<13;l++)for(let g of gens()){
 let x=g+l,ids=range(63).filter(i=>s.b[i]===x)
 while(ids.length>=2+orders().filter(q=>q===x).length){s.b[ids.pop()]=null;s.b[ids.pop()]++;n++;if(!s.seen.includes(x+1))s.seen.push(x+1)}
 }
-sel=-1;migrate();if(n)sound('merge');s.merges+=n;s.daily[0]+=n;note(n?'合成 '+n+' 次，已保留订单物品':'没有可合成的闲置物品');grant(n);render();s.b.forEach((x,i)=>{if(x!==null&&before[i]!==x)board.children?.[i]?.classList.add("pop")})
+sel=-1;migrate();if(n)sound('merge');s.merges+=n;s.daily[0]+=n;note(n?'合成 '+n+' 次，已保留订单物品':'没有可合成的闲置物品');grant(n);render();pulseOrders(new Set(s.b.filter((x,i)=>ordinary(x)&&before[i]!==x).map(type)));s.b.forEach((x,i)=>{if(x!==null&&before[i]!==x)board.children?.[i]?.classList.add("pop")})
 }
 function payout(x){return Math.round(reward(x)*s.mult*(1+s.build[0]*.05))}
 function deliver(i){migrate();
@@ -210,7 +251,7 @@ if(j<0){focusGen=type(x)*16;sel=-1;render();return show('订单',i)}
 let r=payout(x);s.b[j]=null;s.coins+=r;sound("order");s.done++;s.wood++;s.daily[1]++;s.en=Math.min(80,s.en+s.build[3]);sel=-1;focusGen=-1
 let msg=bloom(),next=nextOrder()
 if(i<3){s.quests[i]=next;s.people[i]=(s.people[i]+3)%6}else s.extra[i-3]=next
-note('花朵 +1 · 工料 +1 · 铜钱 +'+r);grant(8+tier(x)+s.build[2]);render();if(msg)workshop(msg)
+note('花朵 +1 · 工料 +1 · 铜钱 +'+r);grant(8+tier(x)+s.build[2]);render();if(msg)note(msg);else $('#flowers strong')?.classList?.add('nod')
 }
 function stash(){if(s.bag.length>=s.cap)return note('仓库已满');s.bag.push(s.b[sel]);s.b[sel]=null;sel=-1;render()}
 function sell(){s.coins+=price(s.b[sel]);s.b[sel]=null;sel=-1;render()}
@@ -232,8 +273,8 @@ if(el)d.go?move(d.i,+el.dataset.i):tap(d.i)
 board.onlostpointercapture=board.onpointercancel=()=>{drag=null;ghost.innerHTML=''}
 board.onclick=e=>{if(e.detail===0&&e.target.closest('.cell'))tap(+e.target.closest('.cell').dataset.i)}
 const menus=['仓库','商店','图鉴','签到','成就','设置'],people=['云生','青舟','景明','云生','青舟','景明']
-$('footer').innerHTML=menus.map((m,i)=>`<button onclick="show('${m}')">${sprite(30+i)}${m}</button>`).join('')
-$('footer').innerHTML+=`<button onclick="openVillage()"><span class="mapicon"></span>小镇</button>`
+$('footer').innerHTML=menus.map((m,i)=>`<button onclick="show('${m}')" title="${m}">${sprite(30+i)}</button>`).join('')
+$('footer').innerHTML+=`<button title="小镇" onclick="openVillage()"><span class="mapicon"></span></button>`
 const btn=(label,fn,ok=true)=>`<button class="${ok?'act':'soft'}" ${fn?`onclick="${fn}"`:'disabled'}>${label}</button>`,row=(x,label,b='')=>`<div class="row">${art(x)}<div>${label}</div>${b}</div>`,ach=()=>[['初来乍到',s.done,1],['手艺渐精',s.merges,30],['宾客如云',s.done,25],['百货齐备',gens().length,12],['收藏名家',s.seen.length,100],['巧夺天工',s.merges,1000]]
 function show(m,i=0){
 migrate();let h='',a=gens()
@@ -250,18 +291,18 @@ if(m==='商店')h=`仅使用游戏内铜钱 · 余额 ◉ ${s.coins}　体力 ${
 if(m==='图鉴')h=`<p>已发现 ${s.seen.length} / 156 · 点作坊查看路线</p><div class="grid">${goods.map(([label],j)=>`<button onclick="show('图鉴',${j})" style="${j===i?'background:#b3d7c3':''}">${label}</button>`).join('')}</div>`+route(i)
 if(m==='签到')h=row(164,'每天领取 60 铜钱和 20 体力',s.day===day()?'已领':btn('领取','claim(-1)'))
 if(m==='成就')h=`<p>店铺等级 ${level()} · 经验 ${s.xp%60}/60</p>`+ach().map(([label,n,t],j)=>row(38,label+`<small>${n} / ${t}</small>`,s.claims.includes(j)?'已领':btn('领 80',n>=t?`claim(${j})`:'',n>=t))).join('')
-if(m==='设置')h=btn(account?'我的账号 · '+statusText:'登录 / 建立云存档',`show('账号')`)+audioPanel()+`<p>点闪电作坊生产，拖到同款上升级，拖到其他格可交换。点上方顾客查看配方或交货。每分钟恢复 1 点体力，离线也有效。</p>`+row(null,'无限体力',btn(s.free?'已开':'已关','s.free=!s.free;refresh()',s.free))+row(null,'订单铜钱倍率',btn(s.mult+' 倍','s.mult=cycle([1,2,5,10],s.mult);refresh()'))+row(null,'直接产出二级物品概率',btn(s.drop+' %','s.drop=cycle([0,12,40,80],s.drop);refresh()'))+row(null,'自由补给',btn('+1000 铜钱','s.coins+=1000;refresh()'))+`<p>${account?'已登录 · '+statusText:db||localOK?'游客进度只在本浏览器保存，登录可开启云存档。':'浏览器无法保存，请及时备份。'}换设备或清理数据前请导出存档。</p>`+btn('导出存档','backup()')+' '+btn('导入存档',`document.querySelector('input[type=file]').click()`,false)
+if(m==='设置')h=btn(account?'我的账号 · '+statusText:'登录 / 建立云存档',`show('账号')`)+audioPanel()+`<p>点闪电作坊生产，拖到同款上升级，拖到其他格可交换。点订单图标看配方，点带勾的花交货。每分钟恢复 1 点体力，离线也有效。</p>`+row(null,'无限体力',btn(s.free?'已开':'已关','s.free=!s.free;refresh()',s.free))+row(null,'订单铜钱倍率',btn(s.mult+' 倍','s.mult=cycle([1,2,5,10],s.mult);refresh()'))+row(null,'直接产出二级物品概率',btn(s.drop+' %','s.drop=cycle([0,12,40,80],s.drop);refresh()'))+row(null,'自由补给',btn('+1000 铜钱','s.coins+=1000;refresh()'))+`<p>${account?'已登录 · '+statusText:db||localOK?'游客进度只在本浏览器保存，登录可开启云存档。':'浏览器无法保存，请及时备份。'}换设备或清理数据前请导出存档。</p>`+btn('导出存档','backup()')+' '+btn('导入存档',`document.querySelector('input[type=file]').click()`,false)
 $('h2').textContent=m;$('article').innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
 function cycle(a,x){return a[(a.indexOf(x)+1)%a.length]}
 function refresh(){render();show('设置')}
-function take(i){let j=s.b.indexOf(null);if(j<0)return alert('请先腾出一个格子');s.b[j]=s.bag.splice(i,1)[0];render(j);dlg.close()}
+function take(i){let j=vacant();if(j<0)return alert('请先腾出一个格子');s.b[j]=s.bag.splice(i,1)[0];render(j);dlg.close()}
 function buy(i){
 let cost=i===-1?30:i===-2?100:80
 if(s.coins<cost)return alert('铜钱不足')
 if(i===-1){if(s.en>=80)return alert('体力已满');s.en=Math.min(80,s.en+20)}
 else if(i===-2){if(s.cap>=60)return;s.cap+=4}
-else{let j=s.b.lastIndexOf(null);if(j<0)return alert('请先腾出一个格子');if(s.b.includes(i*16))return;s.b[j]=i*16}
+else{let j=vacant(true);if(j<0)return alert('请先腾出一个格子');if(s.b.includes(i*16))return;s.b[j]=i*16}
 s.coins-=cost;render();show('商店')
 }
 function claim(i){
@@ -353,7 +394,7 @@ const endpoint='https://save-ga.bzzp.de/',sessionKey='yun.session.1',cacheKey=a=
 let lastSaved="",account=null,statusText='',delay,locked=false,pending=false,cloudConflict=null,writing=false,boot=true,originalGuest
 function badge(t){
  statusText=t
- $('#profile').textContent=account?(t||'账号'):'登录'
+ $('#profile').textContent=account?(/失败|冲突|离线/.test(t)?'⚠':'☁✓'):'👤'
  $('#profile').title=account?account.nickname+' · '+t:'创建账号或登录'
  if($('#syncState'))$('#syncState').textContent=t
 }
